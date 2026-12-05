@@ -1,6 +1,6 @@
 {
   "name": "agentcraft-engineering-standard",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "files": {
     ".github/copilot-instructions.md": "a187f49ff25090e7867f42af859a895fec8a7a0637d34c3bdf0f2b1902e5891a",
     ".github/pull_request_template.md": "e2aa0fa3c31ca4eec11e7937ba509951e42ecca98435a1d5245d99b8b5180bb8",
@@ -8,17 +8,17 @@
     "AGENTS.md": "df833f6b16f019b0ee6fa538794010b19dd0631459aa2e6c3316eefb2d5539a2",
     "CLAUDE.md": "a187f49ff25090e7867f42af859a895fec8a7a0637d34c3bdf0f2b1902e5891a",
     "GEMINI.md": "a187f49ff25090e7867f42af859a895fec8a7a0637d34c3bdf0f2b1902e5891a",
-    "README.md": "aa536fe1c27aea7e264b84e9697b7576b3fa491ab0fdfd99132096aecbafb7d2",
-    "consumer/check-standard.mjs": "d0c80244b24b23df2ff2103cbc88cd3f5bb71948502838ad1c98d7122f047733",
+    "README.md": "9841cc21b573d5c2fac060a50fbda1ba176ff4c054f2160fd6f80045da924fc0",
+    "consumer/check-standard.mjs": "1f20d1ce1a0e4a8ad2d299384472dee24e7a27b713e252ebb5c5c34f40d1459d",
     "docs/ai/STD-S001.md": "64d6e2b307bd3866e75d213147364402d44835a8674d89d269ef690cbe24d022",
     "docs/deployment/automatic-tags.md": "eed29f85b2b8de7105302df138270f1c28c91a05d997dffc8bba90ddde1f4c98",
     "docs/engineering.md": "f7b05b58da2665cddf1a105445cb691a7116590369de8a3e492ed3b44e868d77",
     "docs/progress.md": "f04adc4012a442d774a4e8465bca49f737208d27fe259ae1875b900dfd24d30c",
-    "package.json": "e072d307e3bd63f125c7b6a423dee35435eab908419f181186bf655a3f50b11f",
+    "package.json": "665da69840bdf1256d8bbd996e36e0310795a7daff5ae042a39900b5a8a524d2",
     "scripts/check.mjs": "a2f2ad5670210f7b01be91239798d66bace901e62ead83da445ef3a0f8708697",
     "scripts/policy.mjs": "b4fca98b093a0eba024dae2ab7078329acc380cba1623bb8c797c71b64d37e44",
     "scripts/sync-consumer.mjs": "993b6d693f202625afcdb63b5f6c4b20a05373db64d05ab81ccc81ddd50d76cb",
-    "tests/consumer.test.mjs": "a2e3e366956a93d472b67efe203d97c288f95cffd90d2f4207ce642304b67b4d",
+    "tests/consumer.test.mjs": "155a4a9717b98d4e5adc921dd98095d7ec83f163c855f10551804bfb6a948273",
     "tests/policy.test.mjs": "ef2c6621c2d4590ff9677547f773ca77aee5cbd32ab2450baafc38fdce646b6e"
   }
 }

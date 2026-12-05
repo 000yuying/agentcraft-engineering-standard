@@ -40,3 +40,17 @@ test('拒絕覆寫既有專案文件，保留原有內容', async () => {
     await assert.rejects(readFile(join(root, 'engineering-standard.lock.json')), { code: 'ENOENT' });
   } finally { await rm(root, { recursive: true, force: true }); }
 });
+
+test('空白或缺少核心項目的鎖定清單不可通過', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'standard-incomplete-'));
+  try {
+    await syncConsumer(root);
+    const file = join(root, 'engineering-standard.lock.json');
+    const lock = JSON.parse(await readFile(file, 'utf8'));
+    await writeFile(file, JSON.stringify({...lock, files: {}}));
+    await assert.rejects(verifyStandard(root), /核心/);
+    delete lock.files['docs/engineering.md'];
+    await writeFile(file, JSON.stringify(lock));
+    await assert.rejects(verifyStandard(root), /核心/);
+  } finally { await rm(root, {recursive: true, force: true}); }
+});
