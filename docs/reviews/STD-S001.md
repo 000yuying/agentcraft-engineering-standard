@@ -13,3 +13,6 @@
 - 預設 main／develop 仍是空白基準；正式來源內容位於待審任務分支。未經人工核准不合併、不標記正式版本。
 
 結論：校驗與入口修正已在任務分支完成，請人工審查原 PR #1 與本輪差異後決定是否合併。未核准、未合併或發布。
+
+## 八個 Repo 實際入口盤點
+本輪逐一檢查八個 Repo 的 README、AGENTS、CHANGELOG、進度文件與 Claude／Gemini／Copilot 入口；結果保存在 workspace-audit.json。Portal 與 Office 使用待審 0.1.2 版本快照，來源 Repo 維護同版規範；其餘五個 Repo 尚未安裝規範快照，列為人工核准來源版本後的採用工作，不宣稱八個 Repo 均已通過規範引用校驗。
