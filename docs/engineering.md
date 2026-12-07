@@ -55,3 +55,6 @@ PR 不部署正式環境。正式部署前須確認平台、成本、權限、�
 
 ## API 契約
 有 JSON HTTP API 的專案必須提供 OpenAPI 3.1 規格與雙向路由契約測試，API 修改須在同一個 PR 同步更新。沒有 JSON API 的專案須在 README 寫明「無 JSON API」。路徑、鎖定檔宣告及驗收方式見 [API 契約規範](quality/api-contract.md)。
+
+## 介面設計
+有使用者介面的專案統一中性色、狀態色、字級、間距、斷點與無障礙底線（WCAG 2.2 AA），各產品保留品牌色；網頁與桌面產品使用台北黑體。修改畫面的 PR 須附手機、平板、桌機截圖及無障礙檢查結果。詳見 [介面設計規範](design/interface-design.md)。
