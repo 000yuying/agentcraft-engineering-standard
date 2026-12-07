@@ -22,6 +22,10 @@ export async function verifyStandard(root = projectRoot) {
   if (canonical.name !== lock.name || canonical.version !== lock.version) {
     throw new Error('共用規範版本與引用鎖定檔不一致。');
   }
+  const required = ['docs/engineering.md', '.github/pull_request_template.md'].filter(file => Object.hasOwn(canonical.files, file));
+  if (!lock.files || !Object.keys(lock.files).length || required.some(file => !Object.hasOwn(lock.files, file))) {
+    throw new Error('規範鎖定清單缺少核心檔案。');
+  }
   for (const [file, expected] of Object.entries(lock.files)) {
     if (canonical.files[file] !== expected) throw new Error('引用快照與規範來源清單不一致。');
     const target = await realpath(resolve(root, file));

@@ -1,0 +1,130 @@
+[
+  {
+    "project": "portal",
+    "path": "portal",
+    "entrypoints": {
+      "CLAUDE.md": true,
+      "GEMINI.md": true,
+      ".github/copilot-instructions.md": true
+    },
+    "requiredDocuments": {
+      "README.md": true,
+      "AGENTS.md": true,
+      "CHANGELOG.md": true,
+      "docs/progress.md": true
+    },
+    "standardVersion": "0.1.2"
+  },
+  {
+    "project": "office",
+    "path": "office",
+    "entrypoints": {
+      "CLAUDE.md": true,
+      "GEMINI.md": true,
+      ".github/copilot-instructions.md": true
+    },
+    "requiredDocuments": {
+      "README.md": true,
+      "AGENTS.md": true,
+      "CHANGELOG.md": true,
+      "docs/progress.md": true
+    },
+    "standardVersion": "0.1.2"
+  },
+  {
+    "project": "engineering-standard",
+    "path": "engineering-standard",
+    "entrypoints": {
+      "CLAUDE.md": true,
+      "GEMINI.md": true,
+      ".github/copilot-instructions.md": true
+    },
+    "requiredDocuments": {
+      "README.md": true,
+      "AGENTS.md": true,
+      "CHANGELOG.md": true,
+      "docs/progress.md": true
+    },
+    "standardVersion": "維護來源 0.1.2 待審"
+  },
+  {
+    "project": "infrastructure",
+    "path": "infrastructure",
+    "entrypoints": {
+      "CLAUDE.md": true,
+      "GEMINI.md": true,
+      ".github/copilot-instructions.md": true
+    },
+    "requiredDocuments": {
+      "README.md": true,
+      "AGENTS.md": true,
+      "CHANGELOG.md": true,
+      "docs/progress.md": true
+    },
+    "standardVersion": "尚未安裝版本快照，待來源核准後接續"
+  },
+  {
+    "project": "shiftflow",
+    "path": "projects/business/shiftflow",
+    "entrypoints": {
+      "CLAUDE.md": true,
+      "GEMINI.md": true,
+      ".github/copilot-instructions.md": true
+    },
+    "requiredDocuments": {
+      "README.md": true,
+      "AGENTS.md": true,
+      "CHANGELOG.md": true,
+      "docs/progress.md": true
+    },
+    "standardVersion": "尚未安裝版本快照，待來源核准後接續"
+  },
+  {
+    "project": "flowerp",
+    "path": "projects/business/flowerp",
+    "entrypoints": {
+      "CLAUDE.md": true,
+      "GEMINI.md": true,
+      ".github/copilot-instructions.md": true
+    },
+    "requiredDocuments": {
+      "README.md": true,
+      "AGENTS.md": true,
+      "CHANGELOG.md": true,
+      "docs/progress.md": true
+    },
+    "standardVersion": "尚未安裝版本快照，待來源核准後接續"
+  },
+  {
+    "project": "pocketpos",
+    "path": "projects/desktop/pocketpos",
+    "entrypoints": {
+      "CLAUDE.md": true,
+      "GEMINI.md": true,
+      ".github/copilot-instructions.md": true
+    },
+    "requiredDocuments": {
+      "README.md": true,
+      "AGENTS.md": true,
+      "CHANGELOG.md": true,
+      "docs/progress.md": true
+    },
+    "standardVersion": "尚未安裝版本快照，待來源核准後接續"
+  },
+  {
+    "project": "minimarket",
+    "path": "projects/mobile/minimarket",
+    "entrypoints": {
+      "CLAUDE.md": true,
+      "GEMINI.md": true,
+      ".github/copilot-instructions.md": true
+    },
+    "requiredDocuments": {
+      "README.md": true,
+      "AGENTS.md": true,
+      "CHANGELOG.md": true,
+      "docs/progress.md": true
+    },
+    "standardVersion": "尚未安裝版本快照，待來源核准後接續"
+  }
+]
