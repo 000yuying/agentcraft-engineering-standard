@@ -12,4 +12,6 @@
 6. 有 JSON HTTP API 時，是否在同一個 PR 更新 OpenAPI 3.1 規格與契約測試，並附雙向路由一致性結果？豁免者 README 是否寫明「無 JSON API」？詳見 [API 契約規範](api-contract.md)。
 7. 修改畫面時，是否引用設計基準值而非直接寫色碼，處理載入、空資料、錯誤與鍵盤焦點狀態，並附三種寬度截圖與無障礙檢查結果？詳見 [介面設計規範](../design/interface-design.md)。
 
+8. 本機埠號是否由 APP_PORT／API_PORT 統一設定，範例與忽略規則齊備，程序環境優先，衍生值與本機可信來源同步，並附缺檔、自訂埠測試與殘留掃描證據？詳見 [本機埠號規範](../deployment/local-port-environment.md)。
+
 審查結果記錄具體檔案、風險、證據與決定。Agent 自我檢查不代表第二位工程師或人工核准。

@@ -1,5 +1,5 @@
 # AgentCraft 共用工程規範
-狀態：STD-S001 獨立維護來源；版本：0.4.0（待人工審查，尚未發布）。既有 0.1.0 規範與 PR 檢查保留。
+狀態：STD-S001 獨立維護來源；版本：0.5.0（待人工審查，尚未發布）。既有 0.1.0 規範與 PR 檢查保留。
 
 這份套件讓 PM、工程師與不同 AI Agent 使用相同規範。內容包含繁體中文寫作、任務與版控規則、五段式 PR 及發布原則。它沒有第三方套件依賴，可獨立放到 engineering-standard 工作目錄執行。
 
@@ -29,6 +29,8 @@ PR 內文是檔案內容，不解析為 shell 指令。檢查五段順序、第�
 - [STD-S006 任務紀錄](docs/ai/STD-S006.md)
 - [介面設計](docs/design/interface-design.md)
 - [STD-S007 任務紀錄](docs/ai/STD-S007.md)
+- [本機埠號與環境檔](docs/deployment/local-port-environment.md)
+- [STD-S008 任務紀錄](docs/ai/STD-S008.md)
 - [版本標記規劃](docs/deployment/automatic-tags.md)
 - [本專案進度](docs/progress.md)
 
@@ -44,3 +46,5 @@ PR 內文是檔案內容，不解析為 shell 指令。檢查五段順序、第�
 最新正式選型集中於 [技術方向](docs/architecture/technology-baseline.md)；例如 MiniMarket 改 Spring Boot，但 Ktor 驗證保留為歷史，不把新框架自動標為已安裝。
 
 STD-S005：新增[跨專案管理治理](docs/quality/portfolio-management.md)，定義權威來源、九狀態、角色、里程碑及分層閱讀；0.2.1 為待審快照，不宣稱已發布或人工核准。
+
+STD-S008：本機主要入口使用 `APP_PORT`，前後端分離另使用 `API_PORT`；環境變數優先於本機檔，網址與安全來源統一推算。0.5.0 為待審版，本次只修改共用套件，各產品另行導入。可執行範例位於 `examples/local-port/`（需 Node.js 22.9 以上），從該目錄執行 `node --env-file=.env.example --env-file-if-exists=.env config.mjs`；複製 `.env.example` 為 `.env` 並修改埠號後重跑，即可查看衍生值，缺少 `.env` 仍可執行。
