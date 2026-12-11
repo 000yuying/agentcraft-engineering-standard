@@ -40,3 +40,19 @@ README 列在 `standard.json` 雜湊清單內，內容改變後 `npm run check` 
 
 - 版本號採 0.5.1 或維持 0.5.0（只更新雜湊）。
 - 是否把 `docs/development-log.md` 與本檔留在版本清單（目前已納入，會隨同步複製到引用專案）。
+
+## 第二次修改：README 改為「使用說明（新手友善版）」（2026-12-11）
+
+依本人 2026-12-11 的 README 新寫法，把第一版專案說明再改為由淺到深的使用說明：開頭與重要原則、為什麼做這個、第一次使用、常見情境（查規則、PR 格式檢查、修改規則、同步到其他專案、本機埠號範例，各附會被擋下的情況）、狀態與限制、技術組成與設計重點、驗證與測試、開發方式。
+
+- 修改：`README.md`；`docs/development-log.md` 追加第一版專案說明 README 全文（標題降兩級、連結改為相對本檔）；本檔與 `docs/progress.md` 新增紀錄；`standard.json` 更新上述四個檔案的雜湊。版本維持 0.5.1，不再升版。規範本文、程式、測試未修改。
+- 查證：成功訊息對照 `scripts/check.mjs`（`工程規範 <版本>：內容與格式檢查通過。`）、`scripts/sync-consumer.mjs`（`已同步工程規範 <版本> 的專案內快照。`、`既有內容不同，拒絕覆蓋`、符號連結與越界拒絕）、`consumer/check-standard.mjs`（`工程規範引用 <版本>：一致。`）；PR 擋下條件逐條對照 `scripts/policy.mjs`；本機埠號範例輸出對照 `examples/local-port/config.mjs` 與 `.env.example`（8160／8161）。
+
+| 指令（2026-12-11 實際執行） | 結果 |
+| --- | --- |
+| `npm run check` | 輸出「工程規範 0.5.1：內容與格式檢查通過。」；25 項測試通過，0 失敗 |
+| `git diff --check` | 退出碼 0 |
+| `examples/local-port` 範例指令 | 印出含 `"appPort":8160`、`"apiPort":8161` 的 JSON；沒有 `.env` 時 Node 先提示 `.env not found. Continuing without it.`，已寫入 README |
+| README 與開發紀錄相對連結 | 以腳本逐一確認檔案存在，無斷連結 |
+
+未同步到任何引用專案；未提交、未推送。

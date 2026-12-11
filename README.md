@@ -1,94 +1,208 @@
-# AgentCraft 共用工程規範
+# AgentCraft 共用工程規範 使用說明（新手友善版）
 
-AgentCraft 各專案共用的工程規範與檢查工具。給專案負責人、PM、工程師與 AI Agent 使用，讓不同 Repo、不同 Agent 用同一套規則寫文件、開分支、提 PR 與驗收。
+AgentCraft 共用工程規範是 AgentCraft 各專案共用的一套「做事規則」與檢查工具。
+給專案負責人、PM、工程師與 AI Agent（會自己寫程式的 AI 助手）使用，讓大家在不同 Repo（每個產品的程式資料夾）用同一套規則寫文件、開分支、提 PR 與驗收。
+這個 Repo 是規則的唯一維護來源，各專案只保存一份「快照」（某個版本的複本）。
+
+它可以幫你：
+
+- 查到寫文件、任務編號、分支、commit（一次版本紀錄）與 PR（請別人檢查並合併修改的申請）的共同規則。
+- 查到架構、程式寫法、品質關卡、介面設計與本機埠號的共同原則。
+- 把規則同步到其他專案，並確認那邊的快照沒有被改過。
+- 在送出 PR 前，先自動檢查 PR 標題與內文格式。
+
+> **重要原則：** 規則只在這個 Repo 修改，經本人審查合併後，才同步到其他專案。
+> 同步工具發現對方專案的內容被改過時，會整批拒絕，**不會覆蓋**別人的修改。
+> 檢查工具只讀取檔案、比對內容，不會執行受檢查的程式，也不會推送或發布任何東西。
+
+---
 
 ## 為什麼做這個
 
-- 多個 AI Agent（Claude、Codex、Gemini、Copilot）同時在多個 Repo 工作，每個工具各有入口檔；各寫一套，規則很快就不一致。
-- 規範若只寫在某個專案裡，其他專案無法確認自己用的是哪一版、有沒有被私下修改。
-- 這個 Repo 是規範的唯一維護來源：內容有版本號與雜湊，各專案保存一份快照，並用檢查指令確認快照沒有偏離。
+多個 AI Agent（Claude、Codex、Gemini、Copilot）同時在多個 Repo 工作，每個工具都有自己的入口檔。
+如果各寫一套，規則很快就互相矛盾。
+規則若只放在某個專案裡，其他專案也無法確認自己用的是哪一版、有沒有被私下改過。
+所以把規則集中在這裡：每份檔案都有版本號與內容指紋，各專案用檢查指令確認自己的快照沒有偏離。
 
-## 主要內容
+---
 
-- 核心工程規範：文件語言、任務編號、分支、Commit 與五段式 PR 規則（`docs/engineering.md`、`.github/pull_request_template.md`）。
-- 架構與程式原則：分層、模組邊界、設計模式、技術方向，以及六種語言的補充指南（`docs/architecture/`、`docs/coding/`）。
-- 品質與審查：品質關卡、架構測試、審查清單、技術債與 API 契約（OpenAPI 3.1）（`docs/quality/`）。
-- 跨專案管理：資料權威來源、九種狀態、角色與里程碑（`docs/quality/portfolio-management.md`）。
-- 介面設計：共用中性色、狀態色、字級、間距與無障礙底線（`docs/design/interface-design.md`）。
-- 本機埠號與環境檔：預設埠號表、環境檔優先順序與可執行範例（`docs/deployment/local-port-environment.md`、`examples/local-port/`）。
-- 版本標記規劃：發布與 Tag 流程的規劃文件，尚未實作（`docs/deployment/automatic-tags.md`）。
-- 引用工具：把規範同步到其他專案，並在該專案核對一致性（`scripts/sync-consumer.mjs`、`consumer/check-standard.mjs`）。
+## 一、第一次使用要怎麼設定？
 
-## 技術與工具
+開始前，請先確認電腦已經裝好：
 
-- Markdown：規範本文。
-- Node.js 22 以上：檢查與同步腳本，只用內建模組（`node:test`、`node:crypto` 等），沒有第三方套件。
-- PHP 8.4：PHP 架構邊界檢查工具。
-- GitHub Actions：PR 與推送時自動執行檢查。
-- SHA-256：記錄每個受管檔案的內容雜湊。
+| 工具 | 用途 |
+| --- | --- |
+| Node.js 22 以上 | 執行檢查與同步工具；只用 Node.js 內建功能，不需要安裝任何套件 |
+| PHP 8.4 | 執行 PHP 架構邊界檢查的測試 |
+| Git | 取得與管理規則的版本 |
 
-## 設計重點
+### 1. 執行完整檢查
 
-- **版本清單＋內容雜湊**：每個受管檔案的 SHA-256 都登記在版本清單；內容改了卻沒更新清單，檢查就失敗，避免「版本號相同、內容不同」。雜湊只用來發現不一致，不是數位簽章（`standard.json`、`scripts/check.mjs`）。
-- **引用專案保存快照與鎖定檔**：同步時把規範複製到引用專案的 `workspace-packages/engineering-standard/`，並寫入 `engineering-standard.lock.json`；引用專案的 CI 不需要存取這個私人 Repo（`scripts/sync-consumer.mjs`、`consumer/check-standard.mjs`）。
-- **先全部檢查、再寫入**：引用專案的既有內容若已偏離舊版雜湊，或路徑含符號連結，同步會在寫入任何檔案前整批拒絕，不覆蓋別人的修改（`scripts/sync-consumer.mjs`、`tests/consumer.test.mjs`）。
-- **PR 格式可自動檢查**：檢查標題格式、五段順序、使用者故事開頭、未填寫的占位文字與任務編號一致（`scripts/policy.mjs`、`tests/policy.test.mjs`）。
-- **一份規範、多個 Agent 入口**：`CLAUDE.md`、`GEMINI.md`、`.github/copilot-instructions.md` 內容相同，都只指向 `AGENTS.md` 與核心規範，不各自複製規則。
-- **只解析、不執行的架構檢查**：PHP 工具以 token 解析檢查分層邊界與循環依賴，不載入受檢查的程式（`quality/php-architecture.php`、`tests/architecture.test.mjs`）。
-
-## 使用方式
-
-在本 Repo 檢查規範與測試：
+在本 Repo 資料夾執行：
 
 ```sh
 npm run check
 ```
 
-審查 PR 草稿（PR 內文只當作檔案讀取，不會當成 shell 指令執行）：
+這個 Repo 沒有第三方套件，不需要先執行 `npm install`。
+看到 `工程規範 0.5.1：內容與格式檢查通過。`，接著測試結果的統計顯示 `fail 0`，就代表成功。
+如果看到 `規範內容與版本清單不一致：<檔名>`，代表那個檔案被改過、但版本清單還沒更新。
+
+### 安全提醒
+
+- 規則、範例與紀錄都會被複製到其他專案，**不能寫入帳號密碼、Token（登入憑證）、個資或本機資料夾路徑**。
+- 內容指紋只能發現「內容不一致」，不能證明來源可信，也不是完整的資安檢查。
+
+---
+
+## 二、日常怎麼操作？（常見情境）
+
+### 1. 查規則
+
+先從 `AGENTS.md` 與核心規範開始，再依需要往下讀：
+
+| 想知道什麼 | 看哪裡 |
+| --- | --- |
+| 文件語言、任務編號、分支、commit、PR 規則 | `docs/engineering.md`、`.github/pull_request_template.md` |
+| 架構分層、模組邊界、設計模式、技術方向 | `docs/architecture/` |
+| 程式寫法與各語言補充（Go、Kotlin、PHP、Python、Rust、TypeScript） | `docs/coding/` |
+| 品質關卡、架構測試、審查清單、技術債、API 契約（OpenAPI 3.1，描述 API 格式的標準文件） | `docs/quality/` |
+| 跨專案管理：資料以哪份為準、九種任務狀態、角色與里程碑 | `docs/quality/portfolio-management.md` |
+| 介面設計：中性色、狀態色、字級、間距與無障礙底線 | `docs/design/interface-design.md` |
+| 本機埠號（網址冒號後面的數字）與環境檔的規則 | `docs/deployment/local-port-environment.md` |
+| 版本標記（Tag）與發布流程規劃（尚未實作） | `docs/deployment/automatic-tags.md` |
+
+`CLAUDE.md`、`GEMINI.md`、`.github/copilot-instructions.md` 是不同 AI 工具的入口，內容相同，都只指向 `AGENTS.md`，不各自複製規則。
+
+### 2. 送出 PR 前先檢查格式
+
+把 PR 內文存成一個檔案，再執行：
 
 ```sh
 node scripts/check.mjs --pr-body <PR 內文檔案> --pr-title 'feat(PORTAL-S009): 支援網站目錄參數'
 ```
 
-同步規範到引用專案，再到該專案核對：
+看到 `工程規範 0.5.1：內容與格式檢查通過。` 就代表格式正確。
+PR 內文只會被當成文字讀取，不會被當成指令執行。
+
+**會被擋下的情況：**
+
+- 標題不是「類型(任務編號): 中文說明」的格式，例如類型不在 `feat`、`fix`、`docs`、`refactor`、`test`、`chore` 之中。
+- 內文不是剛好五段、段落名稱或順序和範本不同。
+- 第一段不是以「作為…，我希望…，以便…」的使用者故事開頭。
+- 有段落空白，或還留著「待填」「待補」等占位文字。
+- 最後一段「備註與相關連結」沒有寫到和標題相同的任務編號。
+
+這個檢查只看格式；測試證據是不是真的，仍要靠人工與 CI（每次修改後自動跑的檢查）確認。
+
+### 3. 修改規則
+
+1. 在本 Repo 開新分支修改規則。
+2. 更新 `standard.json` 中被修改檔案的內容指紋（SHA-256 雜湊）與版本號。
+3. 執行 `npm run check`，確認通過。
+4. 經 PR 由本人審查合併後，才同步到各專案。
+
+**會被擋下的情況：** 只改內容、沒更新 `standard.json`，`npm run check` 就會失敗並指出是哪個檔案。
+
+### 4. 把規則同步到其他專案
+
+在本 Repo 執行（`<專案>` 換成目標專案的資料夾名稱）：
 
 ```sh
 node scripts/sync-consumer.mjs --target ../<專案>
-# 到引用專案目錄執行
+```
+
+看到 `已同步工程規範 0.5.1 的專案內快照。` 就代表同步完成。
+規則會被複製到該專案的 `workspace-packages/engineering-standard/`，並寫入鎖定檔 `engineering-standard.lock.json`（記錄用的是哪一版）。
+
+接著到目標專案的資料夾執行：
+
+```sh
 node scripts/check-standard.mjs
 ```
 
-預期輸出兩邊版本一致。既有校驗器若不同，先檢查差異再明確遷移。同步工具不覆寫各專案自己的 `AGENTS.md`。
+看到 `工程規範引用 0.5.1：一致。` 就代表該專案的快照與鎖定檔一致。
 
-修改規範的順序：
+**會被擋下的情況：**
 
-1. 在本 Repo 修改規範。
-2. 更新 `standard.json` 的雜湊與版本，執行 `npm run check`。
-3. 經 PR 合併後，再同步到各引用專案，更新快照與鎖定檔。
-4. 不要在引用專案直接修改快照。
+- 目標專案的快照已被人改過（和舊版指紋不同）：整批拒絕，一個檔案都不寫入，並顯示 `既有內容不同，拒絕覆蓋：<檔名>`。
+- 目標路徑含有符號連結（指向別處的捷徑檔），或超出目標專案範圍：拒絕寫入。
+- 目標專案就是本 Repo：拒絕同步。
 
-本機埠號範例（需要 Node.js 22.9 以上），在 `examples/local-port/` 執行：
+同步工具不會覆寫各專案自己的 `AGENTS.md`。
+不要在其他專案直接修改快照；要改規則，請回到本 Repo 修改。
+
+### 5. 試跑本機埠號範例
+
+需要 Node.js 22.9 以上。在 `examples/local-port/` 資料夾執行：
 
 ```sh
 node --env-file=.env.example --env-file-if-exists=.env config.mjs
 ```
 
-## 檢查
+畫面會印出一行 JSON（結構化資料），包含 `"appPort":8160` 與 `"apiPort":8161` 等推算出的網址設定，就代表成功。
+還沒建立 `.env` 時，前面會多一行 `.env not found. Continuing without it.`，這是正常提示。
+如果另外建立 `.env` 或在指令前設定 `APP_PORT`，會覆蓋範例值。
 
-- `npm run check`：核對版本清單內所有檔案的雜湊，再執行全部測試（`node --test`）。需要 Node.js 22 以上與 PHP 8.4。
-- `npm test`：只執行測試。
-- CI：`.github/workflows/check.yml` 在 PR，以及推送到 `feat/**`、`fix/**`、`docs/**`、`chore/**`、`develop` 時執行 `npm run check`。
+**會被擋下的情況：** 埠號不是 1～65535 的整數，或前後端埠號相同，會直接顯示錯誤並停止。
+這個範例只是示範，並沒有正式占用 8160 區段。
 
-## 狀態與限制
+---
 
-- 目前版本 0.5.1，待本人審查；0.2.0 起各版本都還沒發布，Repo 內沒有任何 Tag（`CHANGELOG.md`）。
-- 雜湊只能發現內容不一致，不能證明來源可信，也不是完整的資安檢查。
-- PR 檢查只看格式；測試證據是否真實，仍需人工與 CI 確認。
+## 三、目前狀態與限制
+
+- 目前版本 0.5.1，等本人審查；0.2.0 起的各版本都還沒發布，Repo 內沒有任何 Tag（`CHANGELOG.md`）。
+- PR 檢查只看格式，不判斷測試證據的真假。
 - 架構靜態檢查目前只有 PHP；其他語言的工具尚未導入。
-- 自動版本標記只有規劃文件，還沒有對應的 workflow。
-- 私人 Repo 的分支保護受帳號方案限制，未啟用（`docs/ai/STD-S003.md`）。
-- 升版不會自動套用到引用專案；各專案要自行同步並驗證。
+- 自動版本標記只有規劃文件，還沒有對應的自動化流程。
+- 私人 Repo 的分支保護（防止直接改主線的設定）受帳號方案限制，尚未啟用（`docs/ai/STD-S003.md`）。
+- 升版不會自動套用到其他專案；各專案要自行同步並驗證。
 
-## 開發方式
+---
 
-本專案以 AI Agent 協作開發，每次變更經本人審查內容與檢查結果後才合併。詳細紀錄見 [開發紀錄](docs/development-log.md)、[進度](docs/progress.md) 與 [docs/ai/](docs/ai/) 的任務紀錄。
+## 四、給開發者：技術組成與設計重點
+
+### 技術組成
+
+| 用途 | 使用技術 |
+| --- | --- |
+| 規則本文 | Markdown |
+| 檢查與同步工具 | Node.js 22 以上，只用內建模組（`node:test`、`node:crypto` 等），沒有第三方套件 |
+| PHP 架構邊界檢查 | PHP 8.4 |
+| 內容指紋 | SHA-256 |
+| 自動檢查 | GitHub Actions |
+
+### 設計重點
+
+| 要解決的問題 | 做法 | 相關檔案 |
+| --- | --- | --- |
+| 版本號相同、內容卻不同 | 每個受管檔案的 SHA-256 都登記在版本清單；內容改了沒更新清單，檢查就失敗。雜湊只用來發現不一致，不是數位簽章 | `standard.json`、`scripts/check.mjs` |
+| 其他專案的 CI 無法存取這個私人 Repo | 同步時把規則複製進對方專案並寫入鎖定檔，對方只核對自己的快照 | `scripts/sync-consumer.mjs`、`consumer/check-standard.mjs` |
+| 同步時蓋掉別人的修改 | 先全部檢查、再寫入；任一檔案已偏離舊版指紋或路徑含符號連結，就整批拒絕 | `scripts/sync-consumer.mjs`、`tests/consumer.test.mjs` |
+| PR 格式靠人工檢查容易漏 | 自動檢查標題格式、五段順序、使用者故事開頭、未填的占位文字與任務編號一致 | `scripts/policy.mjs`、`tests/policy.test.mjs` |
+| 不同 AI 工具各讀一套規則 | 各工具入口檔內容相同，只指向 `AGENTS.md` 與核心規範 | `CLAUDE.md`、`GEMINI.md`、`.github/copilot-instructions.md` |
+| 架構檢查不能執行受檢查的程式 | PHP 工具只解析程式碼的語法單元（token），檢查分層邊界與循環依賴，不載入受檢查的程式 | `quality/php-architecture.php`、`tests/architecture.test.mjs` |
+
+---
+
+## 五、驗證與測試
+
+| 指令 | 檢查什麼 |
+| --- | --- |
+| `npm run check` | 核對版本清單內所有檔案的內容指紋，再執行全部測試；需要 Node.js 22 以上與 PHP 8.4 |
+| `npm test` | 只執行測試（`node --test`） |
+
+自動檢查：`.github/workflows/check.yml` 會在 PR，以及推送到 `feat/**`、`fix/**`、`docs/**`、`chore/**`、`develop` 分支時執行 `npm run check`。
+
+**README 也受版本清單管理：** 修改本檔後，要同步更新 `standard.json` 中 `README.md` 的雜湊，否則 `npm run check` 會失敗。
+
+---
+
+## 六、開發方式與詳細紀錄
+
+本專案由 AI Agent 協作開發，每次修改都經過本人檢查內容與檢查結果後才合併。
+
+- 各任務的原始操作說明：[開發紀錄](docs/development-log.md)
+- 每項任務的交接紀錄：[docs/ai/](docs/ai/)
+- 專案進度：[docs/progress.md](docs/progress.md)
+- 版本變更：[CHANGELOG.md](CHANGELOG.md)
