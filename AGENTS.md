@@ -9,3 +9,5 @@
 跨專案管理依 docs/quality/portfolio-management.md；L0 了解任務，L1 讀必要規範，L2 才深入相關程式與證據，不要求每次讀完整工作空間。
 
 任務開始先讀 [踩過的坑](docs/known-issues.md)，結束前補充會再發生的問題與本人糾正事項，經本人審查合併後共用。
+
+接續進行中的任務時，先讀該任務 `docs/ai/<任務編號>.md` 開頭的交接區塊（格式見 docs/engineering.md「任務交接格式」），不依賴任何 AI 工具的記憶或聊天紀錄。

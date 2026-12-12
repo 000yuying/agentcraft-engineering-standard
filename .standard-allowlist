@@ -1,0 +1,4 @@
+# 刻意公開的示範帳號：各專案測試帳號固定為 <角色>@test.com（逐一列出，不放行整個網域）
+operator@test.com
+viewer@test.com
+manager@test.com
