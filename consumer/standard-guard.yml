@@ -1,0 +1,72 @@
+name: 工程規範護欄
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+permissions:
+  contents: read
+jobs:
+  standard:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: 規範檢查
+        run: node scripts/check-standard.mjs
+      - name: 決定掃描範圍
+        id: range
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync, appendFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+          const head = event.pull_request?.head.sha || event.after;
+          let base = event.pull_request?.base.sha || event.before;
+          if (!/^[a-f0-9]{40}$/.test(head || '')) throw new Error('缺少有效 head');
+          const initial = !base || /^0+$/.test(base);
+          if (initial) base = execFileSync('git', ['hash-object', '-w', '-t', 'tree', '--stdin'], {input: '', encoding: 'utf8'}).trim();
+          if (!/^[a-f0-9]{40}$/.test(base)) throw new Error('缺少有效 base');
+          appendFileSync(process.env.GITHUB_OUTPUT, `diff=${base}..${head}\ncommits=${initial ? head : `${base}..${head}`}\n`);
+          NODE
+      - name: 密鑰掃描
+        env:
+          COMMITS: ${{ steps.range.outputs.commits }}
+          GITLEAKS_VERSION: 8.24.2
+          # 取自 gitleaks 官方 8.24.2 checksums.txt 的 linux_x64 雜湊。
+          GITLEAKS_SHA256: fa0500f6b7e41d28791ebc680f5dd9899cd42b58629218a5f041efa899151a8e
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o "$RUNNER_TEMP/gitleaks.tar.gz"
+          echo "$GITLEAKS_SHA256  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check --status
+          mkdir -p "$RUNNER_TEMP/gitleaks-bin"
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP/gitleaks-bin" gitleaks
+          set +e
+          "$RUNNER_TEMP/gitleaks-bin/gitleaks" git --redact=100 --no-banner --ignore-gitleaks-allow --log-opts="$COMMITS" --report-format json --report-path "$RUNNER_TEMP/gitleaks-report.json" > /dev/null 2>&1
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ]; then
+            node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import {join} from 'node:path';
+          try {
+            const findings = JSON.parse(readFileSync(join(process.env.RUNNER_TEMP, 'gitleaks-report.json'), 'utf8'));
+            for (const item of findings) console.log(`${JSON.stringify(item.File)}:${Number(item.StartLine)} ${JSON.stringify(item.RuleID)}`);
+          } catch { console.log('密鑰掃描無法完成。'); }
+          NODE
+            exit "$status"
+          fi
+      - name: 個資掃描
+        if: ${{ !cancelled() && steps.range.outcome == 'success' }}
+        env:
+          PRIVATE_DENYLIST: ${{ secrets.PRIVATE_DENYLIST }}
+          DIFF_RANGE: ${{ steps.range.outputs.diff }}
+        run: node scripts/scan-private.mjs --range "$DIFF_RANGE"
