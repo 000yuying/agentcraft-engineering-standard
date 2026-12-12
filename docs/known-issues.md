@@ -4,6 +4,8 @@
 
 | 狀況 | 原因 | 正確做法 | 狀態 |
 | --- | --- | --- | --- |
+| 疊在其他 PR 上的 PR 內容沒有進 develop | 前一個 PR 合併後，疊在上面的 PR 目標分支沒有自動改成 develop 就被合併 | 不開疊在其他 PR 上的 PR；非疊不可時，合併前確認目標分支是 develop，合併後用 `git merge-base --is-ancestor` 確認內容已進 develop | 已驗證（STD-S011） |
+| 同一任務重派多次仍未完成 | 任務太大或驗收條件無法在沙箱內達成，每次重派都重讀一次上下文 | 最多派 2 次；之後由規劃 AI 處理或拆小 | 已驗證（SHIFT-S005 派到第 6 次） |
 | 規範內容修改後檢查失敗 | standard.json 的內容指紋未更新 | 修改受管檔案後重新計算 SHA-256，再執行 npm run check | 已驗證 |
 | 暫存目錄執行 CLI 沒有動作卻以成功結束 | macOS 的暫存路徑別名與 import.meta.url 的實際路徑不同，直接比較字串會漏掉 CLI 入口 | 比較前以 realpath 正規化執行檔路徑，並測試引用專案的 strict CLI 結束碼 | 已驗證 |
 | `codex exec` 在背景執行時卡住不動 | 非互動環境下會等待 stdin 輸入（顯示 Reading additional input from stdin） | 指令結尾加 `< /dev/null` | 已驗證 |
