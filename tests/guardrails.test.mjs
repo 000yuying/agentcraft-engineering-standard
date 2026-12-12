@@ -183,15 +183,15 @@ test('個資掃描不把版本號、IP 位址與 Action 參照當成 Email', asy
   const root = mkdtempSync(join(tmpdir(), 'scan-email-'));
   const run = args => execFileSync('git', args, {cwd: root});
   run(['init', '-q']); run(['config', 'user.email', 'dev@example.test']); run(['config', 'user.name', 'dev']);
-  writeFileSync(join(root, 'a.txt'), 'x\n'); run(['add', '.']); run(['commit', '-qm', 'init']);
+  writeFileSync(join(root, 'a.txt'), 'x\n'); writeFileSync(join(root, '.standard-allowlist'), 'operator@test.com\n'); run(['add', '.']); run(['commit', '-qm', 'init']);
   const user = 'someone', host = ['mail', 'sample', 'org'].join('.');
-  writeFileSync(join(root, 'a.txt'), ['x', 'uses: actions/checkout@v4', 'pkg@8.3.8001', 'db@127.0.0.1', 'tool@v1.67.4', `${user}@${host}`, ''].join('\n'));
+  writeFileSync(join(root, 'a.txt'), ['x', 'uses: actions/checkout@v4', 'pkg@8.3.8001', 'db@127.0.0.1', 'tool@v1.67.4', '帳號 `operator@test.com` 已放行', `${user}@${host}`, ''].join('\n'));
   run(['add', '.']); run(['commit', '-qm', 'probe']);
   const lines = [];
   const found = scanPrivate({root, range: 'HEAD~1..HEAD', denylist: '', log: line => lines.push(line)});
   const hits = lines.filter(line => line.includes('Email'));
   assert.equal(hits.length, 1, lines.join('\n'));
-  assert.ok(hits[0].includes(':6'));
+  assert.ok(hits[0].includes(':7'));
   assert.ok(!lines.join('\n').includes(host));
   void found;
 });

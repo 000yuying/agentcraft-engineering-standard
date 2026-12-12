@@ -46,6 +46,7 @@ PR 使用 base/head，push 使用 before/after；首次 push 以空樹做 diff�
 - 個資掃描在真實歷史上誤判 Email：`actions/checkout@v4`、`套件@8.3.8001`、`使用者@127.0.0.1`、`工具@v1.67.4`。修正 Email 規則（網域最後一段須為英文字母、前面不可接 `/`），並新增測試；修正後只剩框架 README 的官方聯絡信箱一筆，屬於導入時以 `.standard-allowlist` 放行的情況。
 - `--range` 原本不接受 `HEAD~5` 這類寫法，已放寬為可含 `~`、`^`，實際仍以 `git rev-parse --verify` 驗證。
 - 以私人比對清單（不寫入 Repo）掃描 FlowERP 全部歷史：無命中。
+- 撰寫 STD-S011 時發現 Markdown 行內程式碼的反引號被當成 Email 的一部分，導致允許清單比對不到（例如 `` `operator@test.com` ``）；已把反引號從 Email 規則移除並加入測試。
 - `npm run check`：37 項通過、0 失敗。
 
 

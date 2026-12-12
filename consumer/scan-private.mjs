@@ -19,7 +19,7 @@ export function scanLine(line, allow = [], deny = []) {
   for (const match of line.matchAll(/(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])/g)) {
     if (publicIPv4(match[0]) && !allowed(match[0])) rules.add('公開 IPv4');
   }
-  for (const match of line.matchAll(/(?<![\w/])[a-z0-9.!#$%&'*+=?^_`{|}~-]+@(?:[a-z0-9-]+\.)+[a-z]{2,}(?![\w.-]*\.[0-9])(?![\w-])/gi)) {
+  for (const match of line.matchAll(/(?<![\w/])[a-z0-9.!#$%&'*+=?^_{|}~-]+@(?:[a-z0-9-]+\.)+[a-z]{2,}(?![\w.-]*\.[0-9])(?![\w-])/gi)) {
     const value = match[0].toLowerCase(), domain = value.split('@')[1];
     if (!/^(?:example\.(?:com|test|invalid)|users\.noreply\.github\.com)$/.test(domain) &&
         !/\.(?:test|invalid)$/.test(domain) && !allowed(value)) rules.add('Email');
