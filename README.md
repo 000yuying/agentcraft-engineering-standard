@@ -146,7 +146,7 @@ node scripts/init-consumer.mjs --target <新專案完整路徑> --name '產品�
 
 ### 6. 提交前掃描與 CI 護欄
 
-同步後會有 `.github/workflows/standard-guard.yml` 與 `scripts/scan-private.mjs`。在引用專案執行：
+同步後會有 `.github/workflows/standard-guard.yml`、`scripts/scan-private.mjs` 與 `.gitleaks.toml`。在引用專案執行：
 
 ```sh
 node scripts/scan-private.mjs --staged
@@ -158,6 +158,8 @@ node scripts/scan-private.mjs --range <base>..<head>
 `.standard-allowlist` 每行一個刻意公開的完整 IPv4 或 Email，可加 `#` 註解；私人清單以完整項目相符放行。放行只影響個資掃描，不影響 gitleaks。`PRIVATE_DENYLIST` 每行一個私人比對字串、不分大小寫，請放在 GitHub Secret，不能寫進 Repo。未設定會顯示「未設定私人比對清單，只做一般規則」，照常檢查。
 
 PR 與 push 到 develop/main 時，CI 會檢查快照、掃描本次 commit 的密鑰，再掃本次 diff 的個資；新分支首次推送以空樹比對個資，密鑰掃描該分支所有可達 commit。gitleaks 固定 8.24.2，在 ubuntu-latest 上下載 linux_x64 版本，先以 workflow 內固定的 SHA-256（取自官方 checksums.txt）驗證後才解壓執行。GitHub 上尚未實跑，第一個導入的專案 PR 會是第一次實跑。
+
+**規範快照不掃描：** 鎖定檔列出的快照檔（例如 `docs/engineering.md`）與 `workspace-packages/engineering-standard/` 由 `check-standard.mjs` 以雜湊驗證與規範一致，個資掃描會略過；`.gitleaks.toml` 沿用 gitleaks 預設規則，只略過 vendor 目錄（`standard.json` 的雜湊會被誤判為 API 金鑰）。`.standard-allowlist` 與專案自己的檔案照常掃描。字串常值中以引號包住的 Email（例如 `'a@b.c'`）會先去掉引號再比對允許清單。
 
 **會被擋下的情況：** 密鑰／個資命中、下載或雜湊驗證失敗、Git 範圍錯誤、快照偏離。掃描命中只印檔名、行號與規則名稱，gitleaks 原始輸出不送進 CI log；不代表完整資安保證。PR 來自 fork 時通常無私人 Secret，仍執行一般規則。
 

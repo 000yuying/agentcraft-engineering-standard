@@ -48,7 +48,7 @@ export async function verifyStandard(root = projectRoot, {strict = false, latest
   if (canonical.name !== lock.name || canonical.version !== lock.version) {
     throw new Error('共用規範版本與引用鎖定檔不一致。');
   }
-  const aliases = {'.github/workflows/standard-guard.yml': 'consumer/standard-guard.yml', 'scripts/scan-private.mjs': 'consumer/scan-private.mjs', 'scripts/check-standard.mjs': 'consumer/check-standard.mjs'};
+  const aliases = {'.github/workflows/standard-guard.yml': 'consumer/standard-guard.yml', 'scripts/scan-private.mjs': 'consumer/scan-private.mjs', 'scripts/check-standard.mjs': 'consumer/check-standard.mjs', '.gitleaks.toml': 'consumer/gitleaks.toml'};
   const required = ['docs/engineering.md', '.github/pull_request_template.md', ...Object.keys(aliases)].filter(file => Object.hasOwn(canonical.files, aliases[file] || file));
   if (!lock.files || !Object.keys(lock.files).length || required.some(file => !Object.hasOwn(lock.files, file))) {
     throw new Error('規範鎖定清單缺少核心檔案。');

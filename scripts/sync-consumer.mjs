@@ -54,6 +54,7 @@ export async function syncConsumer(target, source = packageRoot) {
     '.github/workflows/standard-guard.yml': 'consumer/standard-guard.yml',
     'scripts/check-standard.mjs': 'consumer/check-standard.mjs',
     'scripts/scan-private.mjs': 'consumer/scan-private.mjs',
+    '.gitleaks.toml': 'consumer/gitleaks.toml',
   };
   for (const [destination, input] of Object.entries(snapshots)) writes.set(destination, await readFile(resolve(source, input)));
   const lock = {

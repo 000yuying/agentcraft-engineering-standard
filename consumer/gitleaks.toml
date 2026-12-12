@@ -1,0 +1,9 @@
+# 工程規範同步的 gitleaks 設定（放在專案根目錄的 .gitleaks.toml，gitleaks 會自動讀取）。
+# 沿用 gitleaks 預設規則；只略過工程規範快照目錄：其中 standard.json 的 SHA-256 雜湊會被誤判為 API 金鑰，
+# 快照內容由 check-standard.mjs 以雜湊驗證與規範 Repo 一致。
+[extend]
+useDefault = true
+
+[allowlist]
+description = "工程規範快照（內容由 check-standard.mjs 驗證）"
+paths = ['''^workspace-packages/engineering-standard/''']
