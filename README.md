@@ -45,7 +45,7 @@ npm run check
 ```
 
 這個 Repo 沒有第三方套件，不需要先執行 `npm install`。
-看到 `工程規範 0.5.1：內容與格式檢查通過。`，接著測試結果的統計顯示 `fail 0`，就代表成功。
+看到 `工程規範 0.6.0：內容與格式檢查通過。`，接著測試結果的統計顯示 `fail 0`，就代表成功。
 如果看到 `規範內容與版本清單不一致：<檔名>`，代表那個檔案被改過、但版本清單還沒更新。
 
 ### 安全提醒
@@ -82,7 +82,7 @@ npm run check
 node scripts/check.mjs --pr-body <PR 內文檔案> --pr-title 'feat(PORTAL-S009): 支援網站目錄參數'
 ```
 
-看到 `工程規範 0.5.1：內容與格式檢查通過。` 就代表格式正確。
+看到 `工程規範 0.6.0：內容與格式檢查通過。` 就代表格式正確。
 PR 內文只會被當成文字讀取，不會被當成指令執行。
 
 **會被擋下的情況：**
@@ -112,7 +112,7 @@ PR 內文只會被當成文字讀取，不會被當成指令執行。
 node scripts/sync-consumer.mjs --target ../<專案>
 ```
 
-看到 `已同步工程規範 0.5.1 的專案內快照。` 就代表同步完成。
+看到 `已同步工程規範 0.6.0 的專案內快照。` 就代表同步完成。
 規則會被複製到該專案的 `workspace-packages/engineering-standard/`，並寫入鎖定檔 `engineering-standard.lock.json`（記錄用的是哪一版）。
 
 接著到目標專案的資料夾執行：
@@ -121,7 +121,7 @@ node scripts/sync-consumer.mjs --target ../<專案>
 node scripts/check-standard.mjs
 ```
 
-看到 `工程規範引用 0.5.1：一致。` 就代表該專案的快照與鎖定檔一致。
+看到 `工程規範引用 0.6.0：一致。` 就代表該專案的快照與鎖定檔一致。
 
 **會被擋下的情況：**
 
@@ -132,7 +132,49 @@ node scripts/check-standard.mjs
 同步工具不會覆寫各專案自己的 `AGENTS.md`。
 不要在其他專案直接修改快照；要改規則，請回到本 Repo 修改。
 
-### 5. 試跑本機埠號範例
+### 5. 新專案一鍵繼承
+
+在本 Repo 執行：
+
+```sh
+node scripts/init-consumer.mjs --target <新專案完整路徑> --name '產品名稱' --prefix CM
+```
+
+先同步快照，再建立 AI 入口、進度、踩過的坑、允許清單與忽略檔。看到「已建立／已存在略過」清單代表完成；檔案已存在一律不動，也不建立或覆寫產品 README。既有 .gitignore 請自行確認包含 .env 與 .local/。
+
+**會被擋下的情況：** 目標是本 Repo、包含 `..` 的越界路徑或專案符號連結；快照已被自行修改也會整批拒絕同步。系統的暫存目錄別名可使用。
+
+### 6. 提交前掃描與 CI 護欄
+
+同步後會有 `.github/workflows/standard-guard.yml` 與 `scripts/scan-private.mjs`。在引用專案執行：
+
+```sh
+node scripts/scan-private.mjs --staged
+node scripts/scan-private.mjs --range <base>..<head>
+```
+
+只掃已暫存或指定範圍的新增／修改行；結束碼 0 代表未命中，1 代表命中，2 代表操作錯誤。公開 IPv4 與 Email 必定檢查；私人／文件保留網段、範例與 GitHub noreply 信箱依規則排除。測試只用 example.test、198.51.100.0/24、203.0.113.0/24 等保留值，需命中時動態組字串。
+
+`.standard-allowlist` 每行一個刻意公開的完整 IPv4 或 Email，可加 `#` 註解；私人清單以完整項目相符放行。放行只影響個資掃描，不影響 gitleaks。`PRIVATE_DENYLIST` 每行一個私人比對字串、不分大小寫，請放在 GitHub Secret，不能寫進 Repo。未設定會顯示「未設定私人比對清單，只做一般規則」，照常檢查。
+
+PR 與 push 到 develop/main 時，CI 會檢查快照、掃描本次 commit 的密鑰，再掃本次 diff 的個資；新分支首次推送以空樹比對個資，密鑰掃描該分支所有可達 commit。gitleaks 固定 8.24.2，在 ubuntu-latest 上下載 linux_x64 版本，先以 workflow 內固定的 SHA-256（取自官方 checksums.txt）驗證後才解壓執行。GitHub 上尚未實跑，第一個導入的專案 PR 會是第一次實跑。
+
+**會被擋下的情況：** 密鑰／個資命中、下載或雜湊驗證失敗、Git 範圍錯誤、快照偏離。掃描命中只印檔名、行號與規則名稱，gitleaks 原始輸出不送進 CI log；不代表完整資安保證。PR 來自 fork 時通常無私人 Secret，仍執行一般規則。
+
+### 7. 共用踩過的坑與版本提醒
+
+每個 Repo 在 `docs/known-issues.md` 以「狀況、原因、正確做法、狀態」四欄維護經驗，AGENTS.md 連到它。任務開始先讀、結束前補充本人糾正與會再發生的坑，經本人審查合併後所有 AI 共用；缺少檔案或入口會提醒，不失敗。
+
+```sh
+node scripts/check-standard.mjs
+node scripts/check-standard.mjs --strict
+```
+
+除了一致性檢查，會依序從 `AGENTCRAFT_STANDARD_DIR` 指定目錄，或專案旁的 `../engineering-standard`、`../agentcraft-engineering-standard` 讀取 standard.json。工作空間採多個產品與規範 Repo 並排；使用獨立 worktree、不同配置時請設定環境變數。只讀本機資料，不連網，也不把 vendored 快照當成最新來源。
+
+看到「已是最新」代表版本相同；「目前 …，最新 …，落後」預設只提醒，`--strict` 才會擋下落後版本。找不到來源顯示「無法取得最新版本（未比對）」，即使 strict 也不會因此失敗。本機來源可能尚未發布，請依人工審查結果決定何時同步。
+
+### 8. 試跑本機埠號範例
 
 需要 Node.js 22.9 以上。在 `examples/local-port/` 資料夾執行：
 
@@ -151,7 +193,7 @@ node --env-file=.env.example --env-file-if-exists=.env config.mjs
 
 ## 三、目前狀態與限制
 
-- 目前版本 0.5.1，等本人審查；0.2.0 起的各版本都還沒發布，Repo 內沒有任何 Tag（`CHANGELOG.md`）。
+- 目前版本 0.6.0，等本人審查；0.2.0 起的各版本都還沒發布，Repo 內沒有任何 Tag（`CHANGELOG.md`）。
 - PR 檢查只看格式，不判斷測試證據的真假。
 - 架構靜態檢查目前只有 PHP；其他語言的工具尚未導入。
 - 自動版本標記只有規劃文件，還沒有對應的自動化流程。
@@ -189,7 +231,7 @@ node --env-file=.env.example --env-file-if-exists=.env config.mjs
 
 | 指令 | 檢查什麼 |
 | --- | --- |
-| `npm run check` | 核對版本清單內所有檔案的內容指紋，再執行全部測試；需要 Node.js 22 以上與 PHP 8.4 |
+| `npm run check` | 核對版本清單內所有檔案的內容指紋，再執行全部測試；需要 Node.js 22 以上與 PHP 8.4；YAML 結構測試使用 Ruby 標準函式庫，缺少時會標示略過 |
 | `npm test` | 只執行測試（`node --test`） |
 
 自動檢查：`.github/workflows/check.yml` 會在 PR，以及推送到 `feat/**`、`fix/**`、`docs/**`、`chore/**`、`develop` 分支時執行 `npm run check`。

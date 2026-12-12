@@ -38,7 +38,7 @@ async function verifyApi(root, api) {
   if (!object(spec.paths)) throw new Error('API 契約的 paths 必須為物件。');
 }
 
-export async function verifyStandard(root = projectRoot) {
+export async function verifyStandard(root = projectRoot, {strict = false, latestDir = process.env.AGENTCRAFT_STANDARD_DIR, log = console.log} = {}) {
   root = await realpath(root);
   const lock = JSON.parse(await readFile(resolve(root, 'engineering-standard.lock.json'), 'utf8'));
   contained(root, resolve(root, lock.source));
@@ -48,14 +48,16 @@ export async function verifyStandard(root = projectRoot) {
   if (canonical.name !== lock.name || canonical.version !== lock.version) {
     throw new Error('共用規範版本與引用鎖定檔不一致。');
   }
-  const required = ['docs/engineering.md', '.github/pull_request_template.md'].filter(file => Object.hasOwn(canonical.files, file));
+  const aliases = {'.github/workflows/standard-guard.yml': 'consumer/standard-guard.yml', 'scripts/scan-private.mjs': 'consumer/scan-private.mjs', 'scripts/check-standard.mjs': 'consumer/check-standard.mjs'};
+  const required = ['docs/engineering.md', '.github/pull_request_template.md', ...Object.keys(aliases)].filter(file => Object.hasOwn(canonical.files, aliases[file] || file));
   if (!lock.files || !Object.keys(lock.files).length || required.some(file => !Object.hasOwn(lock.files, file))) {
     throw new Error('規範鎖定清單缺少核心檔案。');
   }
   for (const [file, expected] of Object.entries(lock.files)) {
-    if (canonical.files[file] !== expected) throw new Error('引用快照與規範來源清單不一致。');
+    const input = aliases[file] || file;
+    if (canonical.files[input] !== expected) throw new Error('引用快照與規範來源清單不一致。');
     const target = await realpath(resolve(root, file));
-    const source = await realpath(resolve(sourceRoot, file));
+    const source = await realpath(resolve(sourceRoot, input));
     contained(root, target);
     contained(sourceRoot, source);
     if (hash(await readFile(target)) !== expected || hash(await readFile(source)) !== expected) {
@@ -63,10 +65,34 @@ export async function verifyStandard(root = projectRoot) {
     }
   }
   if (Object.hasOwn(lock, 'api')) await verifyApi(root, lock.api);
-  console.log(`工程規範引用 ${lock.version}：一致。`);
+  log(`工程規範引用 ${lock.version}：一致。`);
+  for (const [file, message] of [['docs/known-issues.md', '缺少 docs/known-issues.md'], ['AGENTS.md', 'AGENTS.md 未連到 docs/known-issues.md']]) {
+    let body = '';
+    try { body = await readFile(resolve(root, file), 'utf8'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+    if (!body || (file === 'AGENTS.md' && !body.includes('docs/known-issues.md'))) log(`提醒：${message}`);
+  }
+  const candidates = latestDir ? [latestDir] : [resolve(root, '../engineering-standard'), resolve(root, '../agentcraft-engineering-standard')];
+  let latest;
+  for (const candidate of candidates) {
+    try {
+      const value = JSON.parse(await readFile(resolve(candidate, 'standard.json'), 'utf8'));
+      if (value.name === lock.name && /^\d+\.\d+\.\d+$/.test(value.version)) { latest = value.version; break; }
+    } catch { /* 找不到可用來源時只提醒，不影響快照檢查。 */ }
+  }
+  if (!latest) { log('無法取得最新版本（未比對）'); return; }
+  const current = lock.version.split('.').map(Number), newest = latest.split('.').map(Number);
+  const difference = current.map((n, i) => Math.sign(n - newest[i])).find(n => n !== 0) || 0;
+  if (difference < 0) {
+    log(`目前 ${lock.version}，最新 ${latest}，落後`);
+    if (strict) throw new Error('規範版本落後（嚴格模式）。');
+  } else log(difference === 0 ? `目前 ${lock.version}，最新 ${latest}，已是最新` : `目前 ${lock.version}，來源 ${latest}，目前版本較新`);
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  try { await verifyStandard(); }
+if (process.argv[1] && await realpath(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    const args = process.argv.slice(2);
+    if (args.length && !(args.length === 1 && args[0] === '--strict')) throw new Error('用法：check-standard.mjs [--strict]');
+    await verifyStandard(projectRoot, {strict: args.includes('--strict')});
+  }
   catch (error) { console.error(error.message); process.exitCode = 1; }
 }

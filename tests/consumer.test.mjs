@@ -125,3 +125,27 @@ test('拒絕錯誤的 API 宣告與非物件 paths', async () => apiFixture(asyn
     await assert.rejects(verifyStandard(root), /paths 必須為物件/);
   }
 }));
+
+test('升級舊版校驗器只接受舊來源內容指紋，護欄鎖定缺項不得通過', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'standard-upgrade-'));
+  try {
+    const lock = await syncConsumer(root);
+    const manifestPath = join(root,'workspace-packages/engineering-standard/standard.json');
+    const manifest = JSON.parse(await readFile(manifestPath,'utf8'));
+    const legacy = '// 舊版校驗器\n';
+    const {createHash} = await import('node:crypto');
+    manifest.files['consumer/check-standard.mjs'] = createHash('sha256').update(legacy).digest('hex');
+    await writeFile(manifestPath,JSON.stringify(manifest));
+    await writeFile(join(root,'scripts/check-standard.mjs'),legacy);
+    delete lock.files['scripts/check-standard.mjs'];
+    await writeFile(join(root,'engineering-standard.lock.json'),JSON.stringify(lock));
+    await syncConsumer(root);
+    await verifyStandard(root);
+    const upgraded=JSON.parse(await readFile(join(root,'engineering-standard.lock.json'),'utf8'));
+    delete upgraded.files['.github/workflows/standard-guard.yml'];
+    await writeFile(join(root,'engineering-standard.lock.json'),JSON.stringify(upgraded));
+    await assert.rejects(verifyStandard(root),/核心/);
+    await writeFile(join(root,'scripts/check-standard.mjs'),'專案自行修改');
+    await assert.rejects(syncConsumer(root),/拒絕覆蓋/);
+  } finally { await rm(root,{recursive:true,force:true}); }
+});

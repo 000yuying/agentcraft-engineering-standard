@@ -10,7 +10,7 @@ async function readOptional(path) {
   try { return await readFile(path); }
   catch (error) { if (error.code === 'ENOENT') return null; throw error; }
 }
-async function safeDestination(root, path) {
+export async function safeDestination(root, path) {
   const rel = relative(root, path);
   if (rel === '..' || rel.startsWith('../') || isAbsolute(rel)) throw new Error('拒絕越界路徑。');
   let current = root;
@@ -22,8 +22,19 @@ async function safeDestination(root, path) {
   }
 }
 
+export async function safeTarget(target, {rejectTraversal = false} = {}) {
+  if (rejectTraversal && target.split(/[\\/]/).includes('..')) throw new Error('拒絕越界路徑。');
+  target = resolve(target);
+  // macOS 的系統暫存別名不是專案建立的符號連結。
+  for (const alias of ['/tmp', '/var']) {
+    if (target.startsWith(`${alias}/`)) target = resolve(await realpath(alias), target.slice(alias.length + 1));
+  }
+  await safeDestination('/', target);
+  return target;
+}
+
 export async function syncConsumer(target, source = packageRoot) {
-  target = await realpath(target);
+  target = await realpath(await safeTarget(target));
   source = await realpath(source);
   if (target === source) throw new Error('引用專案不可與來源相同。');
   const manifest = JSON.parse(await readFile(resolve(source, 'standard.json'), 'utf8'));
@@ -37,14 +48,19 @@ export async function syncConsumer(target, source = packageRoot) {
     writes.set(`${vendor}/${file}`, body);
   }
   writes.set(`${vendor}/standard.json`, Buffer.from(json(manifest)));
-  const snapshots = ['docs/engineering.md', '.github/pull_request_template.md'];
-  for (const file of snapshots) writes.set(file, await readFile(resolve(source, file)));
-  writes.set('scripts/check-standard.mjs', await readFile(resolve(source, 'consumer/check-standard.mjs')));
+  const snapshots = {
+    'docs/engineering.md': 'docs/engineering.md',
+    '.github/pull_request_template.md': '.github/pull_request_template.md',
+    '.github/workflows/standard-guard.yml': 'consumer/standard-guard.yml',
+    'scripts/check-standard.mjs': 'consumer/check-standard.mjs',
+    'scripts/scan-private.mjs': 'consumer/scan-private.mjs',
+  };
+  for (const [destination, input] of Object.entries(snapshots)) writes.set(destination, await readFile(resolve(source, input)));
   const lock = {
     name: manifest.name, version: manifest.version, source: vendor,
     repository: 'https://github.com/000yuying/agentcraft-engineering-standard',
     state: 'vendored-snapshot',
-    files: Object.fromEntries(snapshots.map(file => [file, manifest.files[file]])),
+    files: Object.fromEntries(Object.entries(snapshots).map(([file, input]) => [file, manifest.files[input]])),
   };
   const lockPath = resolve(target, 'engineering-standard.lock.json');
   await safeDestination(target, lockPath);
@@ -64,7 +80,8 @@ export async function syncConsumer(target, source = packageRoot) {
     const existing = await readOptional(destination);
     if (!existing || existing.equals(body)) continue;
     const expected = file.startsWith(`${vendor}/`)
-      ? oldManifest?.files[file.slice(vendor.length + 1)] : oldLock?.files[file];
+      ? oldManifest?.files[file.slice(vendor.length + 1)] : (oldLock?.files[file] ||
+        (file === 'scripts/check-standard.mjs' ? oldManifest?.files['consumer/check-standard.mjs'] : undefined));
     if (expected && hash(existing) === expected) continue;
     if (file === 'engineering-standard.lock.json' || file === `${vendor}/standard.json`) continue;
     // 舊版 Portal 校驗器由本次明確遷移；不自動覆蓋任意專案程式。
@@ -79,7 +96,7 @@ export async function syncConsumer(target, source = packageRoot) {
   return lock;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && await realpath(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     if (process.argv.length !== 4 || process.argv[2] !== '--target') throw new Error('用法：--target 引用專案目錄');
     await syncConsumer(process.argv[3]);
