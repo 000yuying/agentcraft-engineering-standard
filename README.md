@@ -1,50 +1,208 @@
-# AgentCraft 共用工程規範
-狀態：STD-S001 獨立維護來源；版本：0.5.0（待人工審查，尚未發布）。既有 0.1.0 規範與 PR 檢查保留。
+# AgentCraft 共用工程規範 使用說明
 
-這份套件讓 PM、工程師與不同 AI Agent 使用相同規範。內容包含繁體中文寫作、任務與版控規則、五段式 PR 及發布原則。它沒有第三方套件依賴，可獨立放到 engineering-standard 工作目錄執行。
+AgentCraft 共用工程規範是 AgentCraft 各專案共用的一套「做事規則」與檢查工具。
+給專案負責人、PM、工程師與 AI Agent（會自己寫程式的 AI 助手）使用，讓大家在不同 Repo（每個產品的程式資料夾）用同一套規則寫文件、開分支、提 PR 與驗收。
+這個 Repo 是規則的唯一維護來源，各專案只保存一份「快照」（某個版本的複本）。
 
-## 操作
-需要 Node.js 22 以上與 PHP 8.4（本輪已驗證版本）。在本套件目錄執行 `npm run check`，檢查內容雜湊、規範必要項目、PR 規則與測試。雜湊用於發現內容不一致，不是數位簽章或完整資安保證。
+它可以幫你：
 
-審查 PR 草稿可使用：
+- 查到寫文件、任務編號、分支、commit（一次版本紀錄）與 PR（請別人檢查並合併修改的申請）的共同規則。
+- 查到架構、程式寫法、品質關卡、介面設計與本機埠號的共同原則。
+- 把規則同步到其他專案，並確認那邊的快照沒有被改過。
+- 在送出 PR 前，先自動檢查 PR 標題與內文格式。
+
+> **重要原則：** 規則只在這個 Repo 修改，經本人審查合併後，才同步到其他專案。
+> 同步工具發現對方專案的內容被改過時，會整批拒絕，**不會覆蓋**別人的修改。
+> 檢查工具只讀取檔案、比對內容，不會執行受檢查的程式，也不會推送或發布任何東西。
+
+---
+
+## 為什麼做這個
+
+多個 AI Agent（Claude、Codex、Gemini、Copilot）同時在多個 Repo 工作，每個工具都有自己的入口檔。
+如果各寫一套，規則很快就互相矛盾。
+規則若只放在某個專案裡，其他專案也無法確認自己用的是哪一版、有沒有被私下改過。
+所以把規則集中在這裡：每份檔案都有版本號與內容指紋，各專案用檢查指令確認自己的快照沒有偏離。
+
+---
+
+## 一、第一次使用要怎麼設定？
+
+開始前，請先確認電腦已經裝好：
+
+| 工具 | 用途 |
+| --- | --- |
+| Node.js 22 以上 | 執行檢查與同步工具；只用 Node.js 內建功能，不需要安裝任何套件 |
+| PHP 8.4 | 執行 PHP 架構邊界檢查的測試 |
+| Git | 取得與管理規則的版本 |
+
+### 1. 執行完整檢查
+
+在本 Repo 資料夾執行：
 
 ```sh
-node scripts/check.mjs --pr-body /path/to/pr-body.md --pr-title 'feat(PORTAL-S009): 支援網站目錄參數'
+npm run check
 ```
 
-PR 內文是檔案內容，不解析為 shell 指令。檢查五段順序、第一段使用者故事、實際填寫內容與標題格式；是否有真實測試證據仍需人工與 CI 確認。
+這個 Repo 沒有第三方套件，不需要先執行 `npm install`。
+看到 `工程規範 0.5.1：內容與格式檢查通過。`，接著測試結果的統計顯示 `fail 0`，就代表成功。
+如果看到 `規範內容與版本清單不一致：<檔名>`，代表那個檔案被改過、但版本清單還沒更新。
 
-## 使用方式
-核心文件為 docs/engineering.md；範本為 .github/pull_request_template.md；各工具入口統一指向 AGENTS.md。不要將版本化快照直接修改成不同規範。先修改來源套件、檢查、更新 standard.json 雜湊與版本，再經 PR 更新引用專案的快照與鎖定檔。
+### 安全提醒
 
-本 Repo 為維護來源。引用專案保留 workspace-packages/engineering-standard 版本快照與 engineering-standard.lock.json，不依賴相鄰目錄，也不需要在 CI 存取私人來源 Repo。
+- 規則、範例與紀錄都會被複製到其他專案，**不能寫入帳號密碼、Token（登入憑證）、個資或本機資料夾路徑**。
+- 內容指紋只能發現「內容不一致」，不能證明來源可信，也不是完整的資安檢查。
 
-在本 Repo 執行 `node scripts/sync-consumer.mjs --target ../office` 可同步規範、PR 範本、專案內套件與校驗器，再於引用專案執行 `node scripts/check-standard.mjs`。預期輸出版本一致；既有內容若偏離雜湊或路徑包含符號連結，會在寫入前拒絕。既有專案的校驗器若不同，先檢查差異並明確遷移，再執行同步。工具不覆寫各專案的 AGENTS.md；入口由各專案維護並指向本機規範。
+---
 
-升版先修改此來源，更新 standard.json，再同步快照與鎖定檔並檢查引用專案。雜湊可偵測差異，不取代 Git 來源審查。不要在引用專案直接改動版本快照。
+## 二、日常怎麼操作？（常見情境）
 
-## 文件
-- [工程規範](docs/engineering.md)
-- [API 契約（OpenAPI）](docs/quality/api-contract.md)
-- [STD-S006 任務紀錄](docs/ai/STD-S006.md)
-- [介面設計](docs/design/interface-design.md)
-- [STD-S007 任務紀錄](docs/ai/STD-S007.md)
-- [本機埠號與環境檔](docs/deployment/local-port-environment.md)
-- [STD-S008 任務紀錄](docs/ai/STD-S008.md)
-- [版本標記規劃](docs/deployment/automatic-tags.md)
-- [本專案進度](docs/progress.md)
+### 1. 查規則
 
-## 架構與程式品質治理：STD-S004
-本版先追求簡單、可驗證、可交接的工程紀律，不強制大型企業架構。依使用情境選擇分層與模式；工具只有實際執行才列為完成。
+先從 `AGENTS.md` 與核心規範開始，再依需要往下讀：
 
-- [架構原則](docs/architecture/architecture-principles.md)、[分層](docs/architecture/layering-rules.md)、[模組邊界](docs/architecture/module-boundaries.md)、[設計模式](docs/architecture/design-patterns.md)。
-- [程式原則](docs/coding/coding-principles.md)與 docs/coding/language-guides/ 的六種語言補充。
-- [品質關卡](docs/quality/quality-gates.md)、[架構測試](docs/quality/architecture-testing.md)、[審查清單](docs/quality/code-review-checklist.md)、[技術債](docs/quality/technical-debt.md)。
+| 想知道什麼 | 看哪裡 |
+| --- | --- |
+| 文件語言、任務編號、分支、commit、PR 規則 | `docs/engineering.md`、`.github/pull_request_template.md` |
+| 架構分層、模組邊界、設計模式、技術方向 | `docs/architecture/` |
+| 程式寫法與各語言補充（Go、Kotlin、PHP、Python、Rust、TypeScript） | `docs/coding/` |
+| 品質關卡、架構測試、審查清單、技術債、API 契約（OpenAPI 3.1，描述 API 格式的標準文件） | `docs/quality/` |
+| 跨專案管理：資料以哪份為準、九種任務狀態、角色與里程碑 | `docs/quality/portfolio-management.md` |
+| 介面設計：中性色、狀態色、字級、間距與無障礙底線 | `docs/design/interface-design.md` |
+| 本機埠號（網址冒號後面的數字）與環境檔的規則 | `docs/deployment/local-port-environment.md` |
+| 版本標記（Tag）與發布流程規劃（尚未實作） | `docs/deployment/automatic-tags.md` |
 
-實作工具為 quality/php-architecture.php；正負向測試包含於 npm run check。Office 為第一個標準實作與結果使用者；其他語言工具尚未全面導入。0.2.0 是待審快照，不是已發布版本。
+`CLAUDE.md`、`GEMINI.md`、`.github/copilot-instructions.md` 是不同 AI 工具的入口，內容相同，都只指向 `AGENTS.md`，不各自複製規則。
 
-最新正式選型集中於 [技術方向](docs/architecture/technology-baseline.md)；例如 MiniMarket 改 Spring Boot，但 Ktor 驗證保留為歷史，不把新框架自動標為已安裝。
+### 2. 送出 PR 前先檢查格式
 
-STD-S005：新增[跨專案管理治理](docs/quality/portfolio-management.md)，定義權威來源、九狀態、角色、里程碑及分層閱讀；0.2.1 為待審快照，不宣稱已發布或人工核准。
+把 PR 內文存成一個檔案，再執行：
 
-STD-S008：本機主要入口使用 `APP_PORT`，前後端分離另使用 `API_PORT`；環境變數優先於本機檔，網址與安全來源統一推算。0.5.0 為待審版，本次只修改共用套件，各產品另行導入。可執行範例位於 `examples/local-port/`（需 Node.js 22.9 以上），從該目錄執行 `node --env-file=.env.example --env-file-if-exists=.env config.mjs`；複製 `.env.example` 為 `.env` 並修改埠號後重跑，即可查看衍生值，缺少 `.env` 仍可執行。
+```sh
+node scripts/check.mjs --pr-body <PR 內文檔案> --pr-title 'feat(PORTAL-S009): 支援網站目錄參數'
+```
+
+看到 `工程規範 0.5.1：內容與格式檢查通過。` 就代表格式正確。
+PR 內文只會被當成文字讀取，不會被當成指令執行。
+
+**會被擋下的情況：**
+
+- 標題不是「類型(任務編號): 中文說明」的格式，例如類型不在 `feat`、`fix`、`docs`、`refactor`、`test`、`chore` 之中。
+- 內文不是剛好五段、段落名稱或順序和範本不同。
+- 第一段不是以「作為…，我希望…，以便…」的使用者故事開頭。
+- 有段落空白，或還留著「待填」「待補」等占位文字。
+- 最後一段「備註與相關連結」沒有寫到和標題相同的任務編號。
+
+這個檢查只看格式；測試證據是不是真的，仍要靠人工與 CI（每次修改後自動跑的檢查）確認。
+
+### 3. 修改規則
+
+1. 在本 Repo 開新分支修改規則。
+2. 更新 `standard.json` 中被修改檔案的內容指紋（SHA-256 雜湊）與版本號。
+3. 執行 `npm run check`，確認通過。
+4. 經 PR 由本人審查合併後，才同步到各專案。
+
+**會被擋下的情況：** 只改內容、沒更新 `standard.json`，`npm run check` 就會失敗並指出是哪個檔案。
+
+### 4. 把規則同步到其他專案
+
+在本 Repo 執行（`<專案>` 換成目標專案的資料夾名稱）：
+
+```sh
+node scripts/sync-consumer.mjs --target ../<專案>
+```
+
+看到 `已同步工程規範 0.5.1 的專案內快照。` 就代表同步完成。
+規則會被複製到該專案的 `workspace-packages/engineering-standard/`，並寫入鎖定檔 `engineering-standard.lock.json`（記錄用的是哪一版）。
+
+接著到目標專案的資料夾執行：
+
+```sh
+node scripts/check-standard.mjs
+```
+
+看到 `工程規範引用 0.5.1：一致。` 就代表該專案的快照與鎖定檔一致。
+
+**會被擋下的情況：**
+
+- 目標專案的快照已被人改過（和舊版指紋不同）：整批拒絕，一個檔案都不寫入，並顯示 `既有內容不同，拒絕覆蓋：<檔名>`。
+- 目標路徑含有符號連結（指向別處的捷徑檔），或超出目標專案範圍：拒絕寫入。
+- 目標專案就是本 Repo：拒絕同步。
+
+同步工具不會覆寫各專案自己的 `AGENTS.md`。
+不要在其他專案直接修改快照；要改規則，請回到本 Repo 修改。
+
+### 5. 試跑本機埠號範例
+
+需要 Node.js 22.9 以上。在 `examples/local-port/` 資料夾執行：
+
+```sh
+node --env-file=.env.example --env-file-if-exists=.env config.mjs
+```
+
+畫面會印出一行 JSON（結構化資料），包含 `"appPort":8160` 與 `"apiPort":8161` 等推算出的網址設定，就代表成功。
+還沒建立 `.env` 時，前面會多一行 `.env not found. Continuing without it.`，這是正常提示。
+如果另外建立 `.env` 或在指令前設定 `APP_PORT`，會覆蓋範例值。
+
+**會被擋下的情況：** 埠號不是 1～65535 的整數，或前後端埠號相同，會直接顯示錯誤並停止。
+這個範例只是示範，並沒有正式占用 8160 區段。
+
+---
+
+## 三、目前狀態與限制
+
+- 目前版本 0.5.1，等本人審查；0.2.0 起的各版本都還沒發布，Repo 內沒有任何 Tag（`CHANGELOG.md`）。
+- PR 檢查只看格式，不判斷測試證據的真假。
+- 架構靜態檢查目前只有 PHP；其他語言的工具尚未導入。
+- 自動版本標記只有規劃文件，還沒有對應的自動化流程。
+- 私人 Repo 的分支保護（防止直接改主線的設定）受帳號方案限制，尚未啟用（`docs/ai/STD-S003.md`）。
+- 升版不會自動套用到其他專案；各專案要自行同步並驗證。
+
+---
+
+## 四、給開發者：技術組成與設計重點
+
+### 技術組成
+
+| 用途 | 使用技術 |
+| --- | --- |
+| 規則本文 | Markdown |
+| 檢查與同步工具 | Node.js 22 以上，只用內建模組（`node:test`、`node:crypto` 等），沒有第三方套件 |
+| PHP 架構邊界檢查 | PHP 8.4 |
+| 內容指紋 | SHA-256 |
+| 自動檢查 | GitHub Actions |
+
+### 設計重點
+
+| 要解決的問題 | 做法 | 相關檔案 |
+| --- | --- | --- |
+| 版本號相同、內容卻不同 | 每個受管檔案的 SHA-256 都登記在版本清單；內容改了沒更新清單，檢查就失敗。雜湊只用來發現不一致，不是數位簽章 | `standard.json`、`scripts/check.mjs` |
+| 其他專案的 CI 無法存取這個私人 Repo | 同步時把規則複製進對方專案並寫入鎖定檔，對方只核對自己的快照 | `scripts/sync-consumer.mjs`、`consumer/check-standard.mjs` |
+| 同步時蓋掉別人的修改 | 先全部檢查、再寫入；任一檔案已偏離舊版指紋或路徑含符號連結，就整批拒絕 | `scripts/sync-consumer.mjs`、`tests/consumer.test.mjs` |
+| PR 格式靠人工檢查容易漏 | 自動檢查標題格式、五段順序、使用者故事開頭、未填的占位文字與任務編號一致 | `scripts/policy.mjs`、`tests/policy.test.mjs` |
+| 不同 AI 工具各讀一套規則 | 各工具入口檔內容相同，只指向 `AGENTS.md` 與核心規範 | `CLAUDE.md`、`GEMINI.md`、`.github/copilot-instructions.md` |
+| 架構檢查不能執行受檢查的程式 | PHP 工具只解析程式碼的語法單元（token），檢查分層邊界與循環依賴，不載入受檢查的程式 | `quality/php-architecture.php`、`tests/architecture.test.mjs` |
+
+---
+
+## 五、驗證與測試
+
+| 指令 | 檢查什麼 |
+| --- | --- |
+| `npm run check` | 核對版本清單內所有檔案的內容指紋，再執行全部測試；需要 Node.js 22 以上與 PHP 8.4 |
+| `npm test` | 只執行測試（`node --test`） |
+
+自動檢查：`.github/workflows/check.yml` 會在 PR，以及推送到 `feat/**`、`fix/**`、`docs/**`、`chore/**`、`develop` 分支時執行 `npm run check`。
+
+**README 也受版本清單管理：** 修改本檔後，要同步更新 `standard.json` 中 `README.md` 的雜湊，否則 `npm run check` 會失敗。
+
+---
+
+## 六、開發方式與詳細紀錄
+
+本專案由 AI Agent 協作開發，每次修改都經過本人檢查內容與檢查結果後才合併。
+
+- 各任務的原始操作說明：[開發紀錄](docs/development-log.md)
+- 每項任務的交接紀錄：[docs/ai/](docs/ai/)
+- 專案進度：[docs/progress.md](docs/progress.md)
+- 版本變更：[CHANGELOG.md](CHANGELOG.md)
