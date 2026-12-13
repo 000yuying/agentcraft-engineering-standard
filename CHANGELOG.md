@@ -35,3 +35,6 @@ STD-S012：新增派工預算與資源管理規則（模式標記、必讀清單
 
 ## 0.8.1（待審）
 STD-S013：個資掃描略過工程規範快照（以雜湊驗證的快照檔與 vendor 目錄），並修正引號包住的 Email 無法以允許清單放行；新增同步到專案根目錄的 `.gitleaks.toml`，只略過 vendor 目錄避免 `standard.json` 雜湊被誤判。修正原因：LifeKeep 導入 0.8.0 時，掃描把規範內的範例測試帳號判為本專案個資。
+
+## 0.8.2（待審）
+STD-S015：登記既有任務前綴 CookMotion `CM`、LifeKeep `LK`、Security Lab `SL`；本機埠號表補上 CookMotion 8160／8161 與 LifeKeep 8170，新專案改由 8180 起分配。

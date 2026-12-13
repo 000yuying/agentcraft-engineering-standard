@@ -13,7 +13,7 @@ Repo 採小寫英文與連字號：`agentcraft-portal`、`agentcraft-office`、`
 
 任務格式為 `專案前綴-S三位數`，例如 `PORTAL-S001`、`OFF-S001`、`ERP-S001`；同一任務不可重用。任務需包含目標、範圍、驗收條件、依賴、狀態及測試證據。
 
-任務前綴統一使用：Portal 為 `PORTAL`、Office 為 `OFF`、共用規範為 `STD`、基礎設施為 `INFRA`、ShiftFlow 為 `SHIFT`、FlowERP 為 `ERP`、PocketPOS 為 `POS`、MiniMarket 為 `MINI`；遊戲分別為 `CITY`、`KITCHEN`、`ARCADE`。新增產品需先登記唯一前綴。
+任務前綴統一使用：Portal 為 `PORTAL`、Office 為 `OFF`、共用規範為 `STD`、基礎設施為 `INFRA`、ShiftFlow 為 `SHIFT`、FlowERP 為 `ERP`、PocketPOS 為 `POS`、MiniMarket 為 `MINI`、CookMotion 為 `CM`、LifeKeep 為 `LK`；獨立學習專案 Security Lab 為 `SL`；遊戲分別為 `CITY`、`KITCHEN`、`ARCADE`。新增產品需先登記唯一前綴。
 
 Repo 是程式儲存庫；branch 是分支；worktree 是同一儲存庫的獨立工作目錄；Commit 是一次版本紀錄；PR（Pull Request）是提交修改供審查與合併的請求。
 

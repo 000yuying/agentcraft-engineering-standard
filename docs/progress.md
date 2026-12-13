@@ -50,3 +50,6 @@ README 改為技術主管看得懂的專案說明：這是什麼、為什麼要�
 
 ## STD-S013：0.8.1 掃描不再把規範快照判為專案個資
 個資掃描略過以雜湊驗證的規範快照，修正引號包住的 Email 無法以允許清單放行，並同步 `.gitleaks.toml` 只略過 vendor 目錄。起因是 LifeKeep 導入 0.8.0 時被規範內的範例帳號擋下。詳見 [STD-S013 任務](ai/STD-S013.md)。
+
+## STD-S015：0.8.2 登記 LifeKeep 等任務前綴與本機埠
+補登 CookMotion `CM`、LifeKeep `LK`、Security Lab `SL` 任務前綴，埠號表補上 CookMotion 8160／8161 與 LifeKeep 8170，下一個新專案從 8180 起分配。詳見 [STD-S015 任務](ai/STD-S015.md)。
