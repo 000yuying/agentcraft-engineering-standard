@@ -195,3 +195,26 @@ test('個資掃描不把版本號、IP 位址與 Action 參照當成 Email', asy
   assert.ok(!lines.join('\n').includes(host));
   void found;
 });
+
+test('引號包住的 Email 仍以允許清單比對；規範快照檔案不掃描', async () => {
+  const {mkdtempSync, writeFileSync, mkdirSync} = await import('node:fs');
+  const {tmpdir} = await import('node:os');
+  const {join} = await import('node:path');
+  const {execFileSync} = await import('node:child_process');
+  assert.deepEqual(scanLine(`x = 'operator@test.com\\n';`, ['operator@test.com']), []);
+  assert.deepEqual(scanLine('x = "operator@test.com";', ['operator@test.com']), []);
+  assert.deepEqual(scanLine(`x = '${['someone', ['mail', 'sample', 'org'].join('.')].join('@')}';`), ['Email']);
+  const root = mkdtempSync(join(tmpdir(), 'scan-snapshot-'));
+  const run = args => execFileSync('git', args, {cwd: root});
+  run(['init', '-q']); run(['config', 'user.email', 'dev@example.test']); run(['config', 'user.name', 'dev']);
+  const probe = ['someone', ['mail', 'sample', 'org'].join('.')].join('@');
+  writeFileSync(join(root, 'engineering-standard.lock.json'), JSON.stringify({source: 'workspace-packages/engineering-standard', files: {'docs/engineering.md': 'x', '.standard-allowlist': 'x'}}));
+  mkdirSync(join(root, 'workspace-packages/engineering-standard'), {recursive: true}); mkdirSync(join(root, 'docs'));
+  writeFileSync(join(root, 'workspace-packages/engineering-standard/a.md'), `${probe}\n`);
+  writeFileSync(join(root, 'docs/engineering.md'), `${probe}\n`);
+  writeFileSync(join(root, 'own.md'), `${probe}\n`);
+  run(['add', '.']);
+  const lines = [];
+  assert.equal(scanPrivate({root, staged: true, log: line => lines.push(line)}), 1, lines.join('\n'));
+  assert.ok(lines.some(line => line.includes('"own.md"')));
+});

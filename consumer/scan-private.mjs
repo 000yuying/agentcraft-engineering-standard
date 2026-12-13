@@ -20,13 +20,23 @@ export function scanLine(line, allow = [], deny = []) {
     if (publicIPv4(match[0]) && !allowed(match[0])) rules.add('公開 IPv4');
   }
   for (const match of line.matchAll(/(?<![\w/])[a-z0-9.!#$%&'*+=?^_{|}~-]+@(?:[a-z0-9-]+\.)+[a-z]{2,}(?![\w.-]*\.[0-9])(?![\w-])/gi)) {
-    const value = match[0].toLowerCase(), domain = value.split('@')[1];
+    // 字串常值的引號（例如 'a@b.c'）會被比對進本地部分，先去掉再比對允許清單。
+    const value = match[0].toLowerCase().replace(/^['`]+/, ''), domain = value.split('@')[1];
     if (!/^(?:example\.(?:com|test|invalid)|users\.noreply\.github\.com)$/.test(domain) &&
         !/\.(?:test|invalid)$/.test(domain) && !allowed(value)) rules.add('Email');
   }
   const lower = line.toLowerCase();
   if (deny.some(value => lower.includes(value.toLowerCase()) && !allowed(value))) rules.add('私人比對清單');
   return [...rules];
+}
+export function snapshotPaths(root) {
+  let lock;
+  try { lock = JSON.parse(readFileSync(resolve(root, 'engineering-standard.lock.json'), 'utf8')); }
+  catch { return {files: new Set(), prefix: ''}; }
+  const source = typeof lock.source === 'string' && /^[\w.-]+(?:\/[\w.-]+)*$/.test(lock.source) && !lock.source.split('/').includes('..') ? `${lock.source}/` : '';
+  const files = new Set(Object.keys(lock.files || {}).filter(file => file !== '.standard-allowlist'));
+  files.add('engineering-standard.lock.json');
+  return {files, prefix: source};
 }
 function git(root, args) {
   try { return execFileSync('git', ['-c', 'core.quotePath=false', ...args], {cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 128 * 1024 * 1024}); }
@@ -47,7 +57,11 @@ export function scanPrivate({root = process.cwd(), staged = false, range, denyli
   if (!deny.length) log('未設定私人比對清單，只做一般規則');
   // 逐檔讀取 diff，避免把新增內容中的 +++ 誤認為檔名。
   const args = staged ? ['--cached'] : revisions;
-  const files = git(root, ['diff', ...args, '--name-only', '-z', '--diff-filter=ACMRT', '--']).split('\0').filter(Boolean);
+  // 工程規範快照（鎖定檔列出的檔案與 vendor 目錄）由 check-standard.mjs 以雜湊驗證內容與來源一致，
+  // 來源 Repo 已掃描過；這裡略過，避免把規範內的範例帳號等判為本專案個資。
+  const skip = snapshotPaths(root);
+  const files = git(root, ['diff', ...args, '--name-only', '-z', '--diff-filter=ACMRT', '--']).split('\0').filter(Boolean)
+    .filter(file => !skip.files.has(file) && !(skip.prefix && file.startsWith(skip.prefix)));
   let hits = 0;
   for (const file of files) {
     const diff = git(root, ['diff', ...args, '--no-ext-diff', '--no-textconv', '--no-color', '--unified=0', '--', file]);
