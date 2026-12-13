@@ -53,3 +53,6 @@ README 改為技術主管看得懂的專案說明：這是什麼、為什麼要�
 
 ## STD-S015：0.8.2 登記 LifeKeep 等任務前綴與本機埠
 補登 CookMotion `CM`、LifeKeep `LK`、Security Lab `SL` 任務前綴，埠號表補上 CookMotion 8160／8161 與 LifeKeep 8170，下一個新專案從 8180 起分配。詳見 [STD-S015 任務](ai/STD-S015.md)。
+
+## STD-S016：0.8.3 移除交接紀錄中的本機路徑
+Repo 公開前掃描發現 STD-S008 交接紀錄寫有本機絕對路徑，經規範快照帶進 CookMotion、LifeKeep。改為 `<工作區>` 範例符號；歷史 commit 風險低，不改寫。詳見 [STD-S016 任務](ai/STD-S016.md)。

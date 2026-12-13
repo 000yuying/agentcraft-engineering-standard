@@ -1,6 +1,6 @@
 {
   "name": "agentcraft-engineering-standard",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "files": {
     ".github/copilot-instructions.md": "a187f49ff25090e7867f42af859a895fec8a7a0637d34c3bdf0f2b1902e5891a",
     ".github/pull_request_template.md": "82d798cab23566b65550d8054f14195488c892c0c3daea45e9557030c4b75f96",
@@ -19,7 +19,7 @@
     "docs/ai/STD-S005.md": "8c06ea53c91d7a6d88cd6bee4058d351ce1f6fb6a522445a612c1b9ccb68218d",
     "docs/ai/STD-S006.md": "16cc887bdaf98740e73040cb6ce541b48bad0a64ef22e86eed2c2141146dbc27",
     "docs/ai/STD-S007.md": "5c2f0fb6c9528295fc3dc632415d5890ebb14adf1641150d96f8eb0e4c099218",
-    "docs/ai/STD-S008.md": "a87d66a2eed6db548ea3324d4899bcf77487e90dab24c8058871a999013aa05e",
+    "docs/ai/STD-S008.md": "d4a959c8014dd093862960b67b3174eee0b04cbfc59c8e9f5b22cde27568a39a",
     "docs/ai/STD-S009.md": "ccbf755bb1ab6cf17f9ac784521b44f76704541e0dce6e1400e909cf0a306e9a",
     "docs/ai/STD-S010.md": "4afdfc28fa81c3591de59099c584580cb38e9f0e479a11f3d9864bc892a49b1b",
     "docs/ai/STD-S011.md": "2235ac8116138a21487ffc56031a005d9cd09798e5ea196e3d867cdba93652a5",
@@ -44,7 +44,7 @@
     "docs/development-log.md": "edffa8e271f64c60488713131f88337829152924e4b436e47afef73155fc14c5",
     "docs/engineering.md": "e049c595b705631db562a4264ad0d6e514734b1d1b035caf21c148995892c9f8",
     "docs/known-issues.md": "64383567d9159c4f13f3ffaa5e8786ac82c0b0a1ec3b575312a184bdae1c5a64",
-    "docs/progress.md": "97217a3e172d801bb87f549de43eee40722bc9cbdc6ed204b816f56d5de47939",
+    "docs/progress.md": "e5ebc8ae6b26422147c720116fec706ba8509bdf129cd110daf25fa6c69e2de7",
     "docs/quality/api-contract.md": "374c7771dea4a5288f6b7d668095614bacce374436ac64539319356a564f975a",
     "docs/quality/architecture-testing.md": "95c47d36836842f53747df085974711afba4dea0fd554df36213f68a4b85f7ab",
     "docs/quality/code-review-checklist.md": "8a8cf1fbd1d9dfb5712cb21e98040502e237cc04f9e2233169c8d1da06064e43",
@@ -65,6 +65,7 @@
     "tests/consumer.test.mjs": "6542337395419d77b50c3f70b3725a38c214f6fee5f549cc41d8267337c5ddd1",
     "tests/guardrails.test.mjs": "7eb47ff8bf43a98e41605d80928ba27805f9e88e0a6a868ad9d2126b904ce381",
     "tests/local-port.test.mjs": "fde2b0685427a0565ce05ed390b4e93e1ccd3d217f5589d0caf97718eac07450",
-    "tests/policy.test.mjs": "ef2c6621c2d4590ff9677547f773ca77aee5cbd32ab2450baafc38fdce646b6e"
+    "tests/policy.test.mjs": "ef2c6621c2d4590ff9677547f773ca77aee5cbd32ab2450baafc38fdce646b6e",
+    "docs/ai/STD-S016.md": "8ecda2da911db408187a67b6a16b1e53c3cb01eb0b3b519f427ea23530d74c6c"
   }
 }
