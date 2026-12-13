@@ -15,10 +15,12 @@
 | PocketPOS | 8130（前端） | 8131（後端） |
 | MiniMarket | 8140 | — |
 | Security Lab | 8150（前端） | 8151（Go API） |
+| CookMotion | 8160（前端） | 8161（後端） |
+| LifeKeep | 8170 | — |
 
 原則為 81xx：十位數代表專案，個位數 0 為主要入口、1 為後端。Office 的 8101 是已核准的既有例外，不代表 Portal 的 API，也不得重新分配。
 
-新專案必須先在此表登記未使用的十位區段，由 **8160、8170、8180、8190** 接續分配，分離後端使用同區段的尾數 1；不可只在本機挑一個空埠當正式預設。81xx 用完時由維護者另行核准擴充分配，不自行循環重用。並行 worktree 的臨時埠可在各自本機環境檔調整，不改表內預設。
+新專案必須先在此表登記未使用的十位區段，由 **8180、8190** 接續分配（8160 CookMotion、8170 LifeKeep 已登記），分離後端使用同區段的尾數 1；不可只在本機挑一個空埠當正式預設。81xx 用完時由維護者另行核准擴充分配，不自行循環重用。並行 worktree 的臨時埠可在各自本機環境檔調整，不改表內預設。
 
 ## 環境檔、優先順序與安全
 
@@ -46,7 +48,7 @@ npm run dev
 
 Node.js 22.9 以上可用 `--env-file-if-exists`。先載入已提交的預設，再載入可缺省的本機檔；程序原有環境變數優先於兩個檔案。同名變數在後載入的檔案優先。見 [Node.js 官方說明](https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs)。
 
-本套件的 `examples/local-port/.env.example` 是新專案分離後端的示例，並未正式占用 8160 區段。從該目錄執行：
+本套件的 `examples/local-port/.env.example` 是新專案分離後端的示例，沿用 8160 只作示例，正式分配以上表為準。從該目錄執行：
 
 ```sh
 node --env-file=.env.example --env-file-if-exists=.env config.mjs
