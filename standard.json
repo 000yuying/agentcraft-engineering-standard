@@ -1,6 +1,6 @@
 {
   "name": "agentcraft-engineering-standard",
-  "version": "0.8.3",
+  "version": "0.8.4",
   "files": {
     ".github/copilot-instructions.md": "a187f49ff25090e7867f42af859a895fec8a7a0637d34c3bdf0f2b1902e5891a",
     ".github/pull_request_template.md": "82d798cab23566b65550d8054f14195488c892c0c3daea45e9557030c4b75f96",
@@ -8,7 +8,7 @@
     "AGENTS.md": "9051690c64fe9c2492018ae33933be98242dbdaa4b1fcae097ff176e92032ab4",
     "CLAUDE.md": "a187f49ff25090e7867f42af859a895fec8a7a0637d34c3bdf0f2b1902e5891a",
     "GEMINI.md": "a187f49ff25090e7867f42af859a895fec8a7a0637d34c3bdf0f2b1902e5891a",
-    "README.md": "a8bf4d8f1da707376a859b4c536e53fde1874a0e481b51921c5b745465716335",
+    "README.md": "dca84bc8b35072051494b89d45780eeb9edd220e41837e13d5e9fc8896c9aee3",
     "consumer/check-standard.mjs": "b2bf1a060f4090e14dd480bb3add62e4f03f1fafaf12a29ed64443abb4f97b3d",
     "consumer/gitleaks.toml": "2bb60f9ee46c05ad04f1e6e6f2f02e73b481e11eb198422fe6f40b64ba0683ed",
     "consumer/known-issues.md": "d508e575bdb9845a16c9893c3310adf770f85f24bb1e9561b33047c1075d697c",
@@ -44,7 +44,7 @@
     "docs/development-log.md": "edffa8e271f64c60488713131f88337829152924e4b436e47afef73155fc14c5",
     "docs/engineering.md": "e049c595b705631db562a4264ad0d6e514734b1d1b035caf21c148995892c9f8",
     "docs/known-issues.md": "64383567d9159c4f13f3ffaa5e8786ac82c0b0a1ec3b575312a184bdae1c5a64",
-    "docs/progress.md": "e5ebc8ae6b26422147c720116fec706ba8509bdf129cd110daf25fa6c69e2de7",
+    "docs/progress.md": "15122fbe8a9a52292a761f713539047165514313c97d9100d63c42f30703358b",
     "docs/quality/api-contract.md": "374c7771dea4a5288f6b7d668095614bacce374436ac64539319356a564f975a",
     "docs/quality/architecture-testing.md": "95c47d36836842f53747df085974711afba4dea0fd554df36213f68a4b85f7ab",
     "docs/quality/code-review-checklist.md": "8a8cf1fbd1d9dfb5712cb21e98040502e237cc04f9e2233169c8d1da06064e43",
@@ -66,6 +66,7 @@
     "tests/guardrails.test.mjs": "7eb47ff8bf43a98e41605d80928ba27805f9e88e0a6a868ad9d2126b904ce381",
     "tests/local-port.test.mjs": "fde2b0685427a0565ce05ed390b4e93e1ccd3d217f5589d0caf97718eac07450",
     "tests/policy.test.mjs": "ef2c6621c2d4590ff9677547f773ca77aee5cbd32ab2450baafc38fdce646b6e",
-    "docs/ai/STD-S016.md": "8ecda2da911db408187a67b6a16b1e53c3cb01eb0b3b519f427ea23530d74c6c"
+    "docs/ai/STD-S016.md": "8ecda2da911db408187a67b6a16b1e53c3cb01eb0b3b519f427ea23530d74c6c",
+    "docs/ai/STD-S017.md": "bcd2b505724b9abd2e3e47b9653d7ee37607861f8be5a9fee0d32cd72bf15b79"
   }
 }
