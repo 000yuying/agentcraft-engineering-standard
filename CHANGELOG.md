@@ -41,3 +41,6 @@ STD-S016：STD-S008 交接紀錄的本機絕對路徑改為 `<工作區>` 範例
 
 ## 0.8.2（待審）
 STD-S015：登記既有任務前綴 CookMotion `CM`、LifeKeep `LK`、Security Lab `SL`；本機埠號表補上 CookMotion 8160／8161 與 LifeKeep 8170，新專案改由 8180 起分配。
+
+## 0.8.4（待審）
+STD-S017：README 跟上現況：版本號改為指向 `standard.json`、Repo 已公開、埠號範例對齊正式埠號表（CookMotion 8160／8161、LifeKeep 8170、新專案 8180 起），並補上 `scripts/agent-usage.mjs` 用法；規則與檢查不變。

@@ -56,3 +56,6 @@ README 改為技術主管看得懂的專案說明：這是什麼、為什麼要�
 
 ## STD-S016：0.8.3 移除交接紀錄中的本機路徑
 Repo 公開前掃描發現 STD-S008 交接紀錄寫有本機絕對路徑，經規範快照帶進 CookMotion、LifeKeep。改為 `<工作區>` 範例符號；歷史 commit 風險低，不改寫。詳見 [STD-S016 任務](ai/STD-S016.md)。
+
+## STD-S017：0.8.4 README 跟上現況
+README 原本寫 0.6.0 版、私人 Repo、未占用 8160，也沒提到派工用量彙整工具。改為版本指向 `standard.json`、說明 Repo 已公開、埠號對齊正式分配表，並新增 `scripts/agent-usage.mjs` 用法。詳見 [STD-S017 任務](ai/STD-S017.md)。

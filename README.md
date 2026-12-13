@@ -45,7 +45,8 @@ npm run check
 ```
 
 這個 Repo 沒有第三方套件，不需要先執行 `npm install`。
-看到 `工程規範 0.6.0：內容與格式檢查通過。`，接著測試結果的統計顯示 `fail 0`，就代表成功。
+看到 `工程規範 <版本>：內容與格式檢查通過。`，接著測試結果的統計顯示 `fail 0`，就代表成功。
+本文的 `<版本>` 一律指 `standard.json` 裡的 `version`，畫面上的版本號由檢查工具從該檔讀出，請以它為準。
 如果看到 `規範內容與版本清單不一致：<檔名>`，代表那個檔案被改過、但版本清單還沒更新。
 
 ### 安全提醒
@@ -82,7 +83,7 @@ npm run check
 node scripts/check.mjs --pr-body <PR 內文檔案> --pr-title 'feat(PORTAL-S009): 支援網站目錄參數'
 ```
 
-看到 `工程規範 0.6.0：內容與格式檢查通過。` 就代表格式正確。
+看到 `工程規範 <版本>：內容與格式檢查通過。` 就代表格式正確。
 PR 內文只會被當成文字讀取，不會被當成指令執行。
 
 **會被擋下的情況：**
@@ -112,7 +113,7 @@ PR 內文只會被當成文字讀取，不會被當成指令執行。
 node scripts/sync-consumer.mjs --target ../<專案>
 ```
 
-看到 `已同步工程規範 0.6.0 的專案內快照。` 就代表同步完成。
+看到 `已同步工程規範 <版本> 的專案內快照。` 就代表同步完成。
 規則會被複製到該專案的 `workspace-packages/engineering-standard/`，並寫入鎖定檔 `engineering-standard.lock.json`（記錄用的是哪一版）。
 
 接著到目標專案的資料夾執行：
@@ -121,7 +122,7 @@ node scripts/sync-consumer.mjs --target ../<專案>
 node scripts/check-standard.mjs
 ```
 
-看到 `工程規範引用 0.6.0：一致。` 就代表該專案的快照與鎖定檔一致。
+看到 `工程規範引用 <版本>：一致。` 就代表該專案的快照與鎖定檔一致（這裡的版本是該專案鎖定檔記錄的版本）。
 
 **會被擋下的情況：**
 
@@ -189,17 +190,27 @@ node --env-file=.env.example --env-file-if-exists=.env config.mjs
 如果另外建立 `.env` 或在指令前設定 `APP_PORT`，會覆蓋範例值。
 
 **會被擋下的情況：** 埠號不是 1～65535 的整數，或前後端埠號相同，會直接顯示錯誤並停止。
-這個範例只是示範，並沒有正式占用 8160 區段。
+這個範例只是沿用 8160 作示範；正式分配以 `docs/deployment/local-port-environment.md` 的埠號表為準：8160／8161 已分配給 CookMotion、8170 給 LifeKeep，新專案從 8180 起登記。
+
+### 9. 彙整實作 AI 的派工用量
+
+在本 Repo 執行（`<派工紀錄資料夾>` 換成存放派工紀錄的資料夾）：
+
+```sh
+node scripts/agent-usage.mjs --dir <派工紀錄資料夾>
+```
+
+畫面會印出一張表，依派工模式（A／B／C）列出完成次數，以及未快取輸入、輸出、指令次數等中位數、快取率與樣本是否足夠。加上 `--json` 改為輸出結構化資料；加上 `--include-archive` 會一併計入紀錄資料夾內 `archive-limit/` 的封存紀錄。只讀取 `<名稱>.jsonl` 與同名的 `<名稱>-prompt.md`，不輸出指令內容與檔案內容。怎麼解讀數字（例如樣本少於 5 筆標「樣本不足」）見 `docs/engineering.md` 的派工預算段落。
 
 ---
 
 ## 三、目前狀態與限制
 
-- 目前版本 0.6.0，等本人審查；0.2.0 起的各版本都還沒發布，Repo 內沒有任何 Tag（`CHANGELOG.md`）。
+- 目前版本以 `standard.json` 的 `version` 為準，各版本內容見 `CHANGELOG.md`；0.2.0 起的各版本都標示「待審」、還沒發布，Repo 內沒有任何 Tag。
 - PR 檢查只看格式，不判斷測試證據的真假。
 - 架構靜態檢查目前只有 PHP；其他語言的工具尚未導入。
 - 自動版本標記只有規劃文件，還沒有對應的自動化流程。
-- 私人 Repo 的分支保護（防止直接改主線的設定）受帳號方案限制，尚未啟用（`docs/ai/STD-S003.md`）。
+- 本 Repo 已改為公開。私人時期分支保護（防止直接改主線的設定）受帳號方案限制而未啟用（`docs/ai/STD-S003.md`）；公開後是否啟用由本人決定，本文不代表已啟用。
 - 升版不會自動套用到其他專案；各專案要自行同步並驗證。
 
 ---
@@ -221,7 +232,7 @@ node --env-file=.env.example --env-file-if-exists=.env config.mjs
 | 要解決的問題 | 做法 | 相關檔案 |
 | --- | --- | --- |
 | 版本號相同、內容卻不同 | 每個受管檔案的 SHA-256 都登記在版本清單；內容改了沒更新清單，檢查就失敗。雜湊只用來發現不一致，不是數位簽章 | `standard.json`、`scripts/check.mjs` |
-| 其他專案的 CI 無法存取這個私人 Repo | 同步時把規則複製進對方專案並寫入鎖定檔，對方只核對自己的快照 | `scripts/sync-consumer.mjs`、`consumer/check-standard.mjs` |
+| 其他專案的 CI 不應依賴即時讀取本 Repo（本 Repo 早期為私人，對方無法存取；公開後也要避免規則被動態改動） | 同步時把規則複製進對方專案並寫入鎖定檔，對方只核對自己的快照 | `scripts/sync-consumer.mjs`、`consumer/check-standard.mjs` |
 | 同步時蓋掉別人的修改 | 先全部檢查、再寫入；任一檔案已偏離舊版指紋或路徑含符號連結，就整批拒絕 | `scripts/sync-consumer.mjs`、`tests/consumer.test.mjs` |
 | PR 格式靠人工檢查容易漏 | 自動檢查標題格式、五段順序、使用者故事開頭、未填的占位文字與任務編號一致 | `scripts/policy.mjs`、`tests/policy.test.mjs` |
 | 不同 AI 工具各讀一套規則 | 各工具入口檔內容相同，只指向 `AGENTS.md` 與核心規範 | `CLAUDE.md`、`GEMINI.md`、`.github/copilot-instructions.md` |
