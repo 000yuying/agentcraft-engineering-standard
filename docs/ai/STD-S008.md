@@ -36,4 +36,4 @@ grep -RInE '(^|[^0-9])81[0-9]{2}([^0-9]|$)' scripts consumer tests examples .git
 - 共用檢查腳本本身不變；以版本雜湊清單納入新規範與範例，`npm run check` 自動執行新增測試，缺少 `.env.example` 會失敗。未新增會誤判消費 Repo 的全域埠號封鎖。
 - 本套件沒有 HTTP 服務、型別檢查或建置指令，無實際監聽埠與瀏覽器驗證。Node 範例只驗證設定，不證明所有框架已啟動；其餘語言為導入模式，須由各 Repo 依鎖定版本補實作與測試，派工者再以預設與自訂埠實際驗證。
 - 本輪不修改其他 Repo，也未同步全域管理進度；各產品遷移及全域同編號交接由派工者處理。未執行專用敏感資訊掃描工具，提交前人工檢視差異，不宣稱完整掃描通過。
-- 本機提交受阻：執行 `git add` 時無法在沙箱外的共用 Git 目錄 `/Users/yuying/www/agentcraft-workspace/engineering-standard/.git/worktrees/standard-STD-S008/` 建立 `index.lock`（Operation not permitted，結束碼 128）。依工具規則重試權限提升，回傳 `approval request failed`，因此未暫存、未提交；修改完整保留。派工者可在沙箱外暫存本任務檔案，使用 `feat(STD-S008): 新增本機埠號與環境檔規範` 提交。不推送、不開 PR、不合併、不發布、不加入 Co-Authored-By。
+- 本機提交受阻：執行 `git add` 時無法在沙箱外的共用 Git 目錄 `<工作區>/engineering-standard/.git/worktrees/standard-STD-S008/` 建立 `index.lock`（Operation not permitted，結束碼 128）。依工具規則重試權限提升，回傳 `approval request failed`，因此未暫存、未提交；修改完整保留。派工者可在沙箱外暫存本任務檔案，使用 `feat(STD-S008): 新增本機埠號與環境檔規範` 提交。不推送、不開 PR、不合併、不發布、不加入 Co-Authored-By。
