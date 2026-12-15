@@ -1,6 +1,6 @@
 {
   "name": "agentcraft-engineering-standard",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "files": {
     ".github/copilot-instructions.md": "a187f49ff25090e7867f42af859a895fec8a7a0637d34c3bdf0f2b1902e5891a",
     ".github/pull_request_template.md": "82d798cab23566b65550d8054f14195488c892c0c3daea45e9557030c4b75f96",
@@ -40,11 +40,11 @@
     "docs/coding/language-guides/typescript.md": "7ebe0d7e714233b97fa0202974547526771336f1e61d18cc500db39d600a0b8e",
     "docs/deployment/automatic-tags.md": "eed29f85b2b8de7105302df138270f1c28c91a05d997dffc8bba90ddde1f4c98",
     "docs/deployment/local-port-environment.md": "791851102d61e72622cd1bd3cce3e234559d17983516a1540f8ca4ef5d321e4c",
-    "docs/design/interface-design.md": "970fbab420fe39a1dea4c782d1f7873c802d17bf55f032d48113101d3fdf3b33",
+    "docs/design/interface-design.md": "20a1391cb5b1b00b4edb20f1d6958c342bd165e0c17e5605fde8cf6b005aa431",
     "docs/development-log.md": "edffa8e271f64c60488713131f88337829152924e4b436e47afef73155fc14c5",
-    "docs/engineering.md": "5a95533eab7ce6fcaa0a64b285cf8ffb0d001ddf7af02a595ce7bdce7339f03d",
+    "docs/engineering.md": "e4bced3967ff2001f231aee8523b712d2933e18c65759c85b63fdf95f5ae3c36",
     "docs/known-issues.md": "64383567d9159c4f13f3ffaa5e8786ac82c0b0a1ec3b575312a184bdae1c5a64",
-    "docs/progress.md": "4df76ef76ec6c9146df77357d41ee1e5a6942185b42fc1ea7e4a9e770e62cde1",
+    "docs/progress.md": "ead527e1820a1c6d418225c3845855bf7a277b6b4e5868bec3c9291690c43861",
     "docs/quality/api-contract.md": "374c7771dea4a5288f6b7d668095614bacce374436ac64539319356a564f975a",
     "docs/quality/architecture-testing.md": "95c47d36836842f53747df085974711afba4dea0fd554df36213f68a4b85f7ab",
     "docs/quality/code-review-checklist.md": "8a8cf1fbd1d9dfb5712cb21e98040502e237cc04f9e2233169c8d1da06064e43",
@@ -53,7 +53,7 @@
     "docs/quality/technical-debt.md": "4a4ca40a00a87bdcb507f0442c00c2c9e7e9158c2fd36119e5a59f25e7a7c84f",
     "examples/local-port/.env.example": "aaaf3d5a9db251f0b1f6df7cce7582dc8ee8b3c2e444b90c53565328b1be8dac",
     "examples/local-port/config.mjs": "71816f3aa748a5539212b65b737f3ce60601206129fc1a5e6cb9e32ddc7bd8a6",
-    "package.json": "ffae11d5dea76728c7f5e86c18d5a7a72675355dd1bbc2d85b50de526d184e0c",
+    "package.json": "324a5ce56f2a1069b490c715c7da255147df5e4b99475648fe0da7c1f22167f1",
     "quality/php-architecture.php": "2f1cae794f5a71dead3d1ee8a89a545f314a564779518ee824e2c5e32cd03d2d",
     "scripts/agent-usage.mjs": "3470ba168624559054117d92e76696688f98a1ff3677c9a4a97d0f49748cdeed",
     "scripts/check.mjs": "a2f2ad5670210f7b01be91239798d66bace901e62ead83da445ef3a0f8708697",
@@ -68,7 +68,8 @@
     "tests/policy.test.mjs": "ef2c6621c2d4590ff9677547f773ca77aee5cbd32ab2450baafc38fdce646b6e",
     "docs/ai/STD-S016.md": "8ecda2da911db408187a67b6a16b1e53c3cb01eb0b3b519f427ea23530d74c6c",
     "docs/ai/STD-S017.md": "bcd2b505724b9abd2e3e47b9653d7ee37607861f8be5a9fee0d32cd72bf15b79",
-    "docs/design/ui-components.md": "febb196e560206980c0b7a392b59019f5f88a1736d0b22c4410c12a7c70ab3a4",
-    "docs/ai/STD-S018.md": "5c018b852aada599e89ec746c7ca893f63f48a944154553dacfc19608665c904"
+    "docs/design/ui-components.md": "b253d335a1f29c944d0796c47a70729965233785ccc4851afd3296d2b5a5111f",
+    "docs/ai/STD-S018.md": "71774465e91710377ca1843c9a90651a1828deef7fb9737d05ff2d476684ac36",
+    "docs/ai/STD-S019.md": "7c05a98bc878080c730c335fe9350b6cd1b8426d1a681ba7af4c91e4c949479c"
   }
 }
