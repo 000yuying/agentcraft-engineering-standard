@@ -44,3 +44,6 @@ STD-S015：登記既有任務前綴 CookMotion `CM`、LifeKeep `LK`、Security L
 
 ## 0.8.4（待審）
 STD-S017：README 跟上現況：版本號改為指向 `standard.json`、Repo 已公開、埠號範例對齊正式埠號表（CookMotion 8160／8161、LifeKeep 8170、新專案 8180 起），並補上 `scripts/agent-usage.mjs` 用法；規則與檢查不變。
+
+## 0.9.0（待審）
+STD-S018：新增 UI 元件與圖示規範、技術架構對照表、產品引用方式、UI 改版工單流程與盤點範本；串接工程與介面設計文件。既有規定保留，衝突與適用疑義交本人決定；未同步引用專案或發布。
