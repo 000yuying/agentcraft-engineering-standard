@@ -2,6 +2,8 @@
 
 讓 AgentCraft 各產品的畫面「看得出是同一個工作室做的」，同時保留各產品自己的品牌色。PM、設計與工程師用同一套名稱溝通，AI Agent 修改畫面時也有明確可檢查的底線。
 
+元件與圖示選擇、技術組合及改版盤點流程另見 [UI 元件與圖示規範](ui-components.md)。本文件既有規定保留；衝突及適用疑義列於 [STD-S018 待本人決定](../ai/STD-S018.md#待本人決定)，由本人決定後再調整。
+
 ## 適用範圍
 
 有使用者介面的專案均適用：Office（Filament／Blade）、FlowERP、ShiftFlow、PocketPOS（Vue 3）、MiniMarket（Compose Android）、Portal（靜態網頁）。沒有畫面的 Repo（Engineering Standard、Infrastructure）豁免。
