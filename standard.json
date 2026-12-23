@@ -1,6 +1,6 @@
 {
   "name": "agentcraft-engineering-standard",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "files": {
     ".github/copilot-instructions.md": "a187f49ff25090e7867f42af859a895fec8a7a0637d34c3bdf0f2b1902e5891a",
     ".github/pull_request_template.md": "82d798cab23566b65550d8054f14195488c892c0c3daea45e9557030c4b75f96",
@@ -42,18 +42,18 @@
     "docs/deployment/local-port-environment.md": "791851102d61e72622cd1bd3cce3e234559d17983516a1540f8ca4ef5d321e4c",
     "docs/design/interface-design.md": "20a1391cb5b1b00b4edb20f1d6958c342bd165e0c17e5605fde8cf6b005aa431",
     "docs/development-log.md": "edffa8e271f64c60488713131f88337829152924e4b436e47afef73155fc14c5",
-    "docs/engineering.md": "b47d8c31ebe58b8b87fa3a88384bcd457ecbaa7eb7316eb3e92835de9355cac5",
+    "docs/engineering.md": "84db2c1d4a9fd596ad5c0d5b7b57ca242590a6da6652fcc6ceed235c343c8297",
     "docs/known-issues.md": "64383567d9159c4f13f3ffaa5e8786ac82c0b0a1ec3b575312a184bdae1c5a64",
-    "docs/progress.md": "8231f4581a0f7c6c04dfd9a904dedf83909aa7fe0152e9ca48fe7ae9dc47c570",
+    "docs/progress.md": "9127985907691a1357e89e1f0f1773079f9355a152ecefd2c387d55659a2f50f",
     "docs/quality/api-contract.md": "374c7771dea4a5288f6b7d668095614bacce374436ac64539319356a564f975a",
     "docs/quality/architecture-testing.md": "95c47d36836842f53747df085974711afba4dea0fd554df36213f68a4b85f7ab",
-    "docs/quality/code-review-checklist.md": "9d7ccec8a0c457a53bfce53f7dccf54362e4c4ea48a9fe3b55734c1277a943b5",
+    "docs/quality/code-review-checklist.md": "7dc147dd8237e746c784c7586e4f1b015be2054351890ed3f3170d5c8514f01b",
     "docs/quality/portfolio-management.md": "4ade30adeb987a0f1de1a16f528642b627799c7dba473ffc0119655b52e08a67",
     "docs/quality/quality-gates.md": "b62d86f4d1a7f190c1562dc13ede95c0045680470f3c63ed6bb70978b37dd854",
     "docs/quality/technical-debt.md": "4a4ca40a00a87bdcb507f0442c00c2c9e7e9158c2fd36119e5a59f25e7a7c84f",
     "examples/local-port/.env.example": "aaaf3d5a9db251f0b1f6df7cce7582dc8ee8b3c2e444b90c53565328b1be8dac",
     "examples/local-port/config.mjs": "71816f3aa748a5539212b65b737f3ce60601206129fc1a5e6cb9e32ddc7bd8a6",
-    "package.json": "f51c4f44f71bed4a8a97d2c75052a7e8a7db5fcff00be1a9e71ae887c7884e8d",
+    "package.json": "bdacfaa0d7af109ab93c388314df0ce26ef08366757b09e76d0ce53f5aa0d94a",
     "quality/php-architecture.php": "2f1cae794f5a71dead3d1ee8a89a545f314a564779518ee824e2c5e32cd03d2d",
     "scripts/agent-usage.mjs": "3470ba168624559054117d92e76696688f98a1ff3677c9a4a97d0f49748cdeed",
     "scripts/check.mjs": "a2f2ad5670210f7b01be91239798d66bace901e62ead83da445ef3a0f8708697",
@@ -72,6 +72,7 @@
     "docs/ai/STD-S018.md": "71774465e91710377ca1843c9a90651a1828deef7fb9737d05ff2d476684ac36",
     "docs/ai/STD-S019.md": "7c05a98bc878080c730c335fe9350b6cd1b8426d1a681ba7af4c91e4c949479c",
     "docs/ai/STD-S020.md": "46e197274fd2feeae224d01c0e60c35ecd8c42a0e49e540b89524777d8710753",
-    "docs/quality/ci-resources.md": "0a23b59e887e581ba6a4e86ac4c371d2c3727b09c4fdfa7ebe0f8df9db23e364"
+    "docs/quality/ci-resources.md": "0a23b59e887e581ba6a4e86ac4c371d2c3727b09c4fdfa7ebe0f8df9db23e364",
+    "docs/ai/STD-S021.md": "616580ab340e5adcde3e313c15417e8dffcf716be6a8d67627efc69935ef316e"
   }
 }
