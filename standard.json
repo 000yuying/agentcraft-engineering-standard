@@ -42,12 +42,12 @@
     "docs/deployment/local-port-environment.md": "791851102d61e72622cd1bd3cce3e234559d17983516a1540f8ca4ef5d321e4c",
     "docs/design/interface-design.md": "20a1391cb5b1b00b4edb20f1d6958c342bd165e0c17e5605fde8cf6b005aa431",
     "docs/development-log.md": "edffa8e271f64c60488713131f88337829152924e4b436e47afef73155fc14c5",
-    "docs/engineering.md": "a69286ef1a2045d79c734d714fac2b8d2c905b7226710944d8b01c69e01ac3d7",
+    "docs/engineering.md": "ba4cadfcaf836b1a0c08351f44f60b0decfc4d436dddd66ded789ae9abef6ac9",
     "docs/known-issues.md": "64383567d9159c4f13f3ffaa5e8786ac82c0b0a1ec3b575312a184bdae1c5a64",
-    "docs/progress.md": "d859646d8731e3ec33125459ef87a1d7c2996ff127f9c95dc1573cad2a322007",
+    "docs/progress.md": "9dac2b0ff764b11881d89fe12ae0348ae0d96f8fe29767e53a19cbe9eaaed936",
     "docs/quality/api-contract.md": "374c7771dea4a5288f6b7d668095614bacce374436ac64539319356a564f975a",
     "docs/quality/architecture-testing.md": "95c47d36836842f53747df085974711afba4dea0fd554df36213f68a4b85f7ab",
-    "docs/quality/code-review-checklist.md": "344891ab7084c2178e1e87a731c8e7cf507bbc98e65f9c1ba7391119baeb1b72",
+    "docs/quality/code-review-checklist.md": "f8b512578af3d77eda290e3222ba31b986b630c3b16e48a6c0b0320649dd1852",
     "docs/quality/portfolio-management.md": "4ade30adeb987a0f1de1a16f528642b627799c7dba473ffc0119655b52e08a67",
     "docs/quality/quality-gates.md": "b62d86f4d1a7f190c1562dc13ede95c0045680470f3c63ed6bb70978b37dd854",
     "docs/quality/technical-debt.md": "4a4ca40a00a87bdcb507f0442c00c2c9e7e9158c2fd36119e5a59f25e7a7c84f",
@@ -71,6 +71,6 @@
     "docs/design/ui-components.md": "b253d335a1f29c944d0796c47a70729965233785ccc4851afd3296d2b5a5111f",
     "docs/ai/STD-S018.md": "71774465e91710377ca1843c9a90651a1828deef7fb9737d05ff2d476684ac36",
     "docs/ai/STD-S019.md": "7c05a98bc878080c730c335fe9350b6cd1b8426d1a681ba7af4c91e4c949479c",
-    "docs/ai/STD-S020.md": "dc2c6c31118234bde39e3be8191667d68c2d14f59cc0ef13df26a2769e6be0fb"
+    "docs/ai/STD-S020.md": "3c5239ef6f6bf7046065cfb4c84948a6acc254c3af3d2866a2928000cfcc3feb"
   }
 }
